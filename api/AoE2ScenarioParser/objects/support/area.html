@@ -2701,40 +2701,49 @@ AoE2ScenarioParser<wbr>.objects<wbr>.support<wbr>.area    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code><a href="#Area.map_size">map_size</a></code></td>
+  <td><code class="nolink">map_size</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size of the map this area object will handle</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.uuid">uuid</a></code></td>
+  <td><code class="nolink">uuid</code></td>
+  <td><code class="nolink">UUID</code></td>
   <td>The UUID of the scenario this area belongs to</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.x1">x1</a></code></td>
+  <td><code class="nolink">x1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The X location of the left corner</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.y1">y1</a></code></td>
+  <td><code class="nolink">y1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The Y location of the left corner</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.x2">x2</a></code></td>
+  <td><code class="nolink">x2</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The X location of the right corner</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.y2">y2</a></code></td>
+  <td><code class="nolink">y2</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The Y location of the right corner</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.corner1">corner1</a></code></td>
+  <td><code class="nolink">corner1</code></td>
+  <td><code class="nolink">Tile</code></td>
   <td>The location of the left corner</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.corner2">corner2</a></code></td>
+  <td><code class="nolink">corner2</code></td>
+  <td><code class="nolink">Tile</code></td>
   <td>The location of the right corner</td>
 </tr>
 </tbody>
@@ -3094,12 +3103,14 @@ AoE2ScenarioParser<wbr>.objects<wbr>.support<wbr>.area    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>scenario</code></td>
+  <td><code class="nolink">scenario</code></td>
+  <td><code class="nolink">AoE2Scenario</code></td>
   <td>The scenario to associate with</td>
 </tr>
 </tbody>
@@ -3154,12 +3165,14 @@ AoE2ScenarioParser<wbr>.objects<wbr>.support<wbr>.area    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>as_terrain</code></td>
+  <td><code class="nolink">as_terrain</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If the returning coordinates should be Tile objects or Terrain Tiles. If <code>True</code> the coordinates are returned as TerrainTiles.</td>
 </tr>
 </tbody>
@@ -3249,12 +3262,14 @@ So the tiles must share an edge (i.e. they should be non-diagonal).
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>as_terrain</code></td>
+  <td><code class="nolink">as_terrain</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If the returning coordinates should be Tile objects or Terrain Tiles. If <code>True</code> the coordinates are returned as TerrainTiles.</td>
 </tr>
 </tbody>
@@ -3358,12 +3373,14 @@ This can be used by adding double stars (**) before this function.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>prefix</code></td>
+  <td><code class="nolink">prefix</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The prefix of the string before 'x1' (e.g. prefix="coord_" will result in: "coord_x1" as key)</td>
 </tr>
 </tbody>
@@ -3636,20 +3653,24 @@ This can be used by adding double stars (**) before this function.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>line_width</code></td>
+  <td><code class="nolink">line_width</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The width of the x &amp; y edge line</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.line_width_x">line_width_x</a></code></td>
+  <td><code class="nolink">line_width_x</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The width of the x edge line</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.line_width_y">line_width_y</a></code></td>
+  <td><code class="nolink">line_width_y</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The width of the y edge line</td>
 </tr>
 </tbody>
@@ -3701,20 +3722,24 @@ This can be used by adding double stars (**) before this function.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>corner_size</code></td>
+  <td><code class="nolink">corner_size</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size along both the x and y-axis of the corner areas</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.corner_size_x">corner_size_x</a></code></td>
+  <td><code class="nolink">corner_size_x</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size along the x-axis of the corner areas</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.corner_size_y">corner_size_y</a></code></td>
+  <td><code class="nolink">corner_size_y</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size along the y-axis of the corner areas</td>
 </tr>
 </tbody>
@@ -3779,32 +3804,39 @@ This can be used by adding double stars (**) before this function.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>block_size</code></td>
+  <td><code class="nolink">block_size</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size of the gaps between lines</td>
 </tr>
 <tr>
-  <td><code>gap_size</code></td>
+  <td><code class="nolink">gap_size</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The width of the grid lines</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.block_size_x">block_size_x</a></code></td>
+  <td><code class="nolink">block_size_x</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size of the x gaps between lines</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.block_size_y">block_size_y</a></code></td>
+  <td><code class="nolink">block_size_y</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size of the y gaps between lines</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.gap_size_x">gap_size_x</a></code></td>
+  <td><code class="nolink">gap_size_x</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The width of the x grid lines</td>
 </tr>
 <tr>
-  <td><code><a href="#Area.gap_size_y">gap_size_y</a></code></td>
+  <td><code class="nolink">gap_size_y</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The width of the y grid lines</td>
 </tr>
 </tbody>
@@ -3858,20 +3890,24 @@ This can be used by adding double stars (**) before this function.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code><a href="#Area.axis">axis</a></code></td>
+  <td><code class="nolink">axis</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The axis the lines should follow. Can either be "x" or "y"</td>
 </tr>
 <tr>
-  <td><code>gap_size</code></td>
+  <td><code class="nolink">gap_size</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The size of the gaps between lines</td>
 </tr>
 <tr>
-  <td><code>line_width</code></td>
+  <td><code class="nolink">line_width</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The width of the x &amp; y lines</td>
 </tr>
 </tbody>
@@ -4157,16 +4193,19 @@ the map, it's clamped, so the resulting size can be smaller than <code>n</code>.
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>n</code></td>
+  <td><code class="nolink">n</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The new width and height</td>
 </tr>
 <tr>
-  <td><code>anchor</code></td>
+  <td><code class="nolink">anchor</code></td>
+  <td><code class="nolink">Optional[Literal['west', 'north', 'east', 'south']]</code></td>
   <td>The corner which should stay in place (<code>'west'</code>, <code>'north'</code>, <code>'east'</code> or <code>'south'</code>)</td>
 </tr>
 </tbody>
@@ -4228,16 +4267,19 @@ the map, it's clamped, so the resulting height can be smaller than <code>n</code
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>n</code></td>
+  <td><code class="nolink">n</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The new height</td>
 </tr>
 <tr>
-  <td><code>anchor</code></td>
+  <td><code class="nolink">anchor</code></td>
+  <td><code class="nolink">Optional[Literal['y1', 'y2']]</code></td>
   <td>The side which should stay in place (<code>'y1'</code> or <code>'y2'</code>)</td>
 </tr>
 </tbody>
@@ -4299,16 +4341,19 @@ the map, it's clamped, so the resulting width can be smaller than <code>n</code>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>n</code></td>
+  <td><code class="nolink">n</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The new width</td>
 </tr>
 <tr>
-  <td><code>anchor</code></td>
+  <td><code class="nolink">anchor</code></td>
+  <td><code class="nolink">Optional[Literal['x1', 'x2']]</code></td>
   <td>The side which should stay in place (<code>'x1'</code> or <code>'x2'</code>)</td>
 </tr>
 </tbody>
@@ -4794,20 +4839,24 @@ A value of <code>-1</code> is considered unset (like in effects and conditions),
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>x</code></td>
+  <td><code class="nolink">x</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The X coordinate</td>
 </tr>
 <tr>
-  <td><code>y</code></td>
+  <td><code class="nolink">y</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The Y coordinate</td>
 </tr>
 <tr>
-  <td><code>tile</code></td>
+  <td><code class="nolink">tile</code></td>
+  <td><code class="nolink">Tile</code></td>
   <td>A Tile object, replacing the x &amp; y coordinates</td>
 </tr>
 </tbody>

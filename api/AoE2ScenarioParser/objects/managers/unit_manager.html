@@ -402,10 +402,10 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.unit_manager    </h1>
 </span><span id="L-282"><a href="#L-282"><span class="linenos">282</span></a><span class="sd">        Filter unit on their unit_const value.</span>
 </span><span id="L-283"><a href="#L-283"><span class="linenos">283</span></a>
 </span><span id="L-284"><a href="#L-284"><span class="linenos">284</span></a><span class="sd">        Args:</span>
-</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a><span class="sd">            unit_reference_ids (List[int]): The reference_ids to filter with</span>
-</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a><span class="sd">            blacklist (bool): Use the given constant list as blacklist instead of whitelist</span>
-</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a><span class="sd">            player_list (List[int]): A list of players to filter from. If not used, all players are used.</span>
-</span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a><span class="sd">            unit_list (List[Unit]): A set of units to filter from. If not used, all units are used.</span>
+</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a><span class="sd">            unit_reference_ids: The reference_ids to filter with</span>
+</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a><span class="sd">            blacklist: Use the given constant list as blacklist instead of whitelist</span>
+</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a><span class="sd">            player_list: A list of players to filter from. If not used, all players are used.</span>
+</span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a><span class="sd">            unit_list: A set of units to filter from. If not used, all units are used.</span>
 </span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a>
 </span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="sd">        Returns:</span>
 </span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a><span class="sd">            A list of units</span>
@@ -853,10 +853,10 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.unit_manager    </h1>
 </span><span id="UnitManager-283"><a href="#UnitManager-283"><span class="linenos">283</span></a><span class="sd">        Filter unit on their unit_const value.</span>
 </span><span id="UnitManager-284"><a href="#UnitManager-284"><span class="linenos">284</span></a>
 </span><span id="UnitManager-285"><a href="#UnitManager-285"><span class="linenos">285</span></a><span class="sd">        Args:</span>
-</span><span id="UnitManager-286"><a href="#UnitManager-286"><span class="linenos">286</span></a><span class="sd">            unit_reference_ids (List[int]): The reference_ids to filter with</span>
-</span><span id="UnitManager-287"><a href="#UnitManager-287"><span class="linenos">287</span></a><span class="sd">            blacklist (bool): Use the given constant list as blacklist instead of whitelist</span>
-</span><span id="UnitManager-288"><a href="#UnitManager-288"><span class="linenos">288</span></a><span class="sd">            player_list (List[int]): A list of players to filter from. If not used, all players are used.</span>
-</span><span id="UnitManager-289"><a href="#UnitManager-289"><span class="linenos">289</span></a><span class="sd">            unit_list (List[Unit]): A set of units to filter from. If not used, all units are used.</span>
+</span><span id="UnitManager-286"><a href="#UnitManager-286"><span class="linenos">286</span></a><span class="sd">            unit_reference_ids: The reference_ids to filter with</span>
+</span><span id="UnitManager-287"><a href="#UnitManager-287"><span class="linenos">287</span></a><span class="sd">            blacklist: Use the given constant list as blacklist instead of whitelist</span>
+</span><span id="UnitManager-288"><a href="#UnitManager-288"><span class="linenos">288</span></a><span class="sd">            player_list: A list of players to filter from. If not used, all players are used.</span>
+</span><span id="UnitManager-289"><a href="#UnitManager-289"><span class="linenos">289</span></a><span class="sd">            unit_list: A set of units to filter from. If not used, all units are used.</span>
 </span><span id="UnitManager-290"><a href="#UnitManager-290"><span class="linenos">290</span></a>
 </span><span id="UnitManager-291"><a href="#UnitManager-291"><span class="linenos">291</span></a><span class="sd">        Returns:</span>
 </span><span id="UnitManager-292"><a href="#UnitManager-292"><span class="linenos">292</span></a><span class="sd">            A list of units</span>
@@ -1187,60 +1187,74 @@ When arguments are provided, they will override the corresponding values in the 
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>unit</code></td>
+  <td><code class="nolink">unit</code></td>
+  <td><code class="nolink">Unit</code></td>
   <td>The unit to clone</td>
 </tr>
 <tr>
-  <td><code>player</code></td>
+  <td><code class="nolink">player</code></td>
+  <td><code class="nolink">int | PlayerId</code></td>
   <td>The player to set the cloned unit to (If not provided, the original player will be used)</td>
 </tr>
 <tr>
-  <td><code>unit_const</code></td>
+  <td><code class="nolink">unit_const</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The unit you're placing (If not provided, the original unit constant will be used)</td>
 </tr>
 <tr>
-  <td><code>x</code></td>
+  <td><code class="nolink">x</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The X coordinate of the cloned unit (If not provided, the original x coordinate will be used)</td>
 </tr>
 <tr>
-  <td><code>y</code></td>
+  <td><code class="nolink">y</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The Y coordinate of the cloned unit (If not provided, the original y coordinate will be used)</td>
 </tr>
 <tr>
-  <td><code>z</code></td>
+  <td><code class="nolink">z</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The Z coordinate of the cloned unit (If not provided, the original z coordinate will be used)</td>
 </tr>
 <tr>
-  <td><code>rotation</code></td>
+  <td><code class="nolink">rotation</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The rotation of the cloned unit (If not provided, the original rotation will be used)</td>
 </tr>
 <tr>
-  <td><code>garrisoned_in_id</code></td>
+  <td><code class="nolink">garrisoned_in_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The id of the garrisoned unit (If not provided, the original garrisoned id will be used)</td>
 </tr>
 <tr>
-  <td><code>capture_flag</code></td>
+  <td><code class="nolink">capture_flag</code></td>
+  <td><code class="nolink">int | CaptureFlag</code></td>
   <td>The capture flag of the unit unit (If not provided, the original garrisoned id will be used)</td>
 </tr>
 <tr>
-  <td><code>animation_frame</code></td>
+  <td><code class="nolink">animation_frame</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The animation frame of the cloned unit (If not provided, the original animation frame will be used)</td>
 </tr>
 <tr>
-  <td><code>status</code></td>
+  <td><code class="nolink">status</code></td>
+  <td><code class="nolink">int | ObjectState</code></td>
   <td>The status of the cloned unit (If not provided, the original status will be used)</td>
 </tr>
 <tr>
-  <td><code>reference_id</code></td>
+  <td><code class="nolink">reference_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>Reference id of the cloned unit (If not provided, a new reference id will be generated)</td>
 </tr>
 <tr>
-  <td><code>tile</code></td>
+  <td><code class="nolink">tile</code></td>
+  <td><code class="nolink">Union[Tile, Tuple[int, int]]</code></td>
   <td>The tile of the cloned unit (If not provided, the original x,y coordinates will be used)</td>
 </tr>
 </tbody>
@@ -1352,64 +1366,79 @@ When arguments are provided, they will override the corresponding values in the 
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>player</code></td>
+  <td><code class="nolink">player</code></td>
+  <td><code class="nolink">int | PlayerId</code></td>
   <td>The player the unit belongs to.</td>
 </tr>
 <tr>
-  <td><code>unit_const</code></td>
+  <td><code class="nolink">unit_const</code></td>
+  <td><code class="nolink">int</code></td>
   <td>Defines what unit you're placing. The IDs used in the unit/buildings dataset.</td>
 </tr>
 <tr>
-  <td><code>x</code></td>
+  <td><code class="nolink">x</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The x location in the scenario.</td>
 </tr>
 <tr>
-  <td><code>y</code></td>
+  <td><code class="nolink">y</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The y location in the scenario.</td>
 </tr>
 <tr>
-  <td><code>z</code></td>
+  <td><code class="nolink">z</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The z (height) location in the scenario.</td>
 </tr>
 <tr>
-  <td><code>rotation</code></td>
+  <td><code class="nolink">rotation</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The rotation of the unit.</td>
 </tr>
 <tr>
-  <td><code>garrisoned_in_id</code></td>
+  <td><code class="nolink">garrisoned_in_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The reference_id of another unit this unit is garrisoned in.</td>
 </tr>
 <tr>
-  <td><code>animation_frame</code></td>
+  <td><code class="nolink">animation_frame</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The animation frame of the unit.</td>
 </tr>
 <tr>
-  <td><code>status</code></td>
+  <td><code class="nolink">status</code></td>
+  <td><code class="nolink">int | ObjectState</code></td>
   <td>Unknown - Always 2. 0-6 no difference (?) | 7-255 makes it disappear. (Except from the mini-map)</td>
 </tr>
 <tr>
-  <td><code>reference_id</code></td>
+  <td><code class="nolink">reference_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The reference ID of this unit. Normally added automatically. Used for garrisoning or reference in triggers</td>
 </tr>
 <tr>
-  <td><code>capture_flag</code></td>
+  <td><code class="nolink">capture_flag</code></td>
+  <td><code class="nolink">int | CaptureFlag</code></td>
   <td>Capture flag</td>
 </tr>
 <tr>
-  <td><code>caption_string_id</code></td>
+  <td><code class="nolink">caption_string_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>A string ID for the caption of a unit (mut. exclusive to caption_string)</td>
 </tr>
 <tr>
-  <td><code>caption_string</code></td>
+  <td><code class="nolink">caption_string</code></td>
+  <td><code class="nolink">str</code></td>
   <td>A string for the caption of a unit (overrides, mut. exclusive to caption_string_id)</td>
 </tr>
 <tr>
-  <td><code>tile</code></td>
+  <td><code class="nolink">tile</code></td>
+  <td><code class="nolink">Union[Tile, Tuple[int, int]]</code></td>
   <td>An object that represents a tile on the map. Replaces parameters x and y. Also, automatically adds .5 to both ints to place the unit centered on the tile.</td>
 </tr>
 </tbody>
@@ -1452,20 +1481,9 @@ When arguments are provided, they will override the corresponding values in the 
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>If player is not between 0 (GAIA) and 8 (EIGHT)</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  If player is not between 0 (GAIA) and 8 (EIGHT)</li>
+</ul>
 </div>
 
 
@@ -1556,28 +1574,34 @@ When arguments are provided, they will override the corresponding values in the 
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>attr</code></td>
+  <td><code class="nolink">attr</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The attribute to filter by</td>
 </tr>
 <tr>
-  <td><code>unit_attrs</code></td>
+  <td><code class="nolink">unit_attrs</code></td>
+  <td><code class="nolink">List[int]</code></td>
   <td>The values for the attributes to filter with</td>
 </tr>
 <tr>
-  <td><code>blacklist</code></td>
+  <td><code class="nolink">blacklist</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>Use the given constant list as blacklist instead of whitelist</td>
 </tr>
 <tr>
-  <td><code>player_list</code></td>
+  <td><code class="nolink">player_list</code></td>
+  <td><code class="nolink">List[Union[int, PlayerId]]</code></td>
   <td>A list of players to filter from. If not used, all players are used.</td>
 </tr>
 <tr>
-  <td><code>unit_list</code></td>
+  <td><code class="nolink">unit_list</code></td>
+  <td><code class="nolink">List[Unit]</code></td>
   <td>A set of units to filter from. If not used, all units are used.</td>
 </tr>
 </tbody>
@@ -1591,20 +1615,9 @@ When arguments are provided, they will override the corresponding values in the 
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>AttributeError</code></td>
-  <td>If the provided attr does not exist on objects of the Unit class</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>AttributeError:</strong>  If the provided attr does not exist on objects of the Unit class</li>
+</ul>
 </div>
 
 
@@ -1651,24 +1664,29 @@ When arguments are provided, they will override the corresponding values in the 
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>unit_consts</code></td>
+  <td><code class="nolink">unit_consts</code></td>
+  <td><code class="nolink">List[int]</code></td>
   <td>The constants to filter with</td>
 </tr>
 <tr>
-  <td><code>blacklist</code></td>
+  <td><code class="nolink">blacklist</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>Use the given constant list as blacklist instead of whitelist</td>
 </tr>
 <tr>
-  <td><code>player_list</code></td>
+  <td><code class="nolink">player_list</code></td>
+  <td><code class="nolink">List[Union[int, PlayerId]]</code></td>
   <td>A list of players to filter from. If not used, all players are used.</td>
 </tr>
 <tr>
-  <td><code>unit_list</code></td>
+  <td><code class="nolink">unit_list</code></td>
+  <td><code class="nolink">List[Unit]</code></td>
   <td>A set of units to filter from. If not used, all units are used.</td>
 </tr>
 </tbody>
@@ -1705,10 +1723,10 @@ When arguments are provided, they will override the corresponding values in the 
 </span><span id="UnitManager.filter_units_by_reference_id-283"><a href="#UnitManager.filter_units_by_reference_id-283"><span class="linenos">283</span></a><span class="sd">        Filter unit on their unit_const value.</span>
 </span><span id="UnitManager.filter_units_by_reference_id-284"><a href="#UnitManager.filter_units_by_reference_id-284"><span class="linenos">284</span></a>
 </span><span id="UnitManager.filter_units_by_reference_id-285"><a href="#UnitManager.filter_units_by_reference_id-285"><span class="linenos">285</span></a><span class="sd">        Args:</span>
-</span><span id="UnitManager.filter_units_by_reference_id-286"><a href="#UnitManager.filter_units_by_reference_id-286"><span class="linenos">286</span></a><span class="sd">            unit_reference_ids (List[int]): The reference_ids to filter with</span>
-</span><span id="UnitManager.filter_units_by_reference_id-287"><a href="#UnitManager.filter_units_by_reference_id-287"><span class="linenos">287</span></a><span class="sd">            blacklist (bool): Use the given constant list as blacklist instead of whitelist</span>
-</span><span id="UnitManager.filter_units_by_reference_id-288"><a href="#UnitManager.filter_units_by_reference_id-288"><span class="linenos">288</span></a><span class="sd">            player_list (List[int]): A list of players to filter from. If not used, all players are used.</span>
-</span><span id="UnitManager.filter_units_by_reference_id-289"><a href="#UnitManager.filter_units_by_reference_id-289"><span class="linenos">289</span></a><span class="sd">            unit_list (List[Unit]): A set of units to filter from. If not used, all units are used.</span>
+</span><span id="UnitManager.filter_units_by_reference_id-286"><a href="#UnitManager.filter_units_by_reference_id-286"><span class="linenos">286</span></a><span class="sd">            unit_reference_ids: The reference_ids to filter with</span>
+</span><span id="UnitManager.filter_units_by_reference_id-287"><a href="#UnitManager.filter_units_by_reference_id-287"><span class="linenos">287</span></a><span class="sd">            blacklist: Use the given constant list as blacklist instead of whitelist</span>
+</span><span id="UnitManager.filter_units_by_reference_id-288"><a href="#UnitManager.filter_units_by_reference_id-288"><span class="linenos">288</span></a><span class="sd">            player_list: A list of players to filter from. If not used, all players are used.</span>
+</span><span id="UnitManager.filter_units_by_reference_id-289"><a href="#UnitManager.filter_units_by_reference_id-289"><span class="linenos">289</span></a><span class="sd">            unit_list: A set of units to filter from. If not used, all units are used.</span>
 </span><span id="UnitManager.filter_units_by_reference_id-290"><a href="#UnitManager.filter_units_by_reference_id-290"><span class="linenos">290</span></a>
 </span><span id="UnitManager.filter_units_by_reference_id-291"><a href="#UnitManager.filter_units_by_reference_id-291"><span class="linenos">291</span></a><span class="sd">        Returns:</span>
 </span><span id="UnitManager.filter_units_by_reference_id-292"><a href="#UnitManager.filter_units_by_reference_id-292"><span class="linenos">292</span></a><span class="sd">            A list of units</span>
@@ -1725,24 +1743,29 @@ When arguments are provided, they will override the corresponding values in the 
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>unit_reference_ids (List[int])</code></td>
+  <td><code class="nolink">unit_reference_ids</code></td>
+  <td><code class="nolink">List[int]</code></td>
   <td>The reference_ids to filter with</td>
 </tr>
 <tr>
-  <td><code>blacklist (bool)</code></td>
+  <td><code class="nolink">blacklist</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>Use the given constant list as blacklist instead of whitelist</td>
 </tr>
 <tr>
-  <td><code>player_list (List[int])</code></td>
+  <td><code class="nolink">player_list</code></td>
+  <td><code class="nolink">List[Union[int, PlayerId]]</code></td>
   <td>A list of players to filter from. If not used, all players are used.</td>
 </tr>
 <tr>
-  <td><code>unit_list (List[Unit])</code></td>
+  <td><code class="nolink">unit_list</code></td>
+  <td><code class="nolink">List[Unit]</code></td>
   <td>A set of units to filter from. If not used, all units are used.</td>
 </tr>
 </tbody>
@@ -1842,44 +1865,54 @@ When arguments are provided, they will override the corresponding values in the 
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>x1</code></td>
+  <td><code class="nolink">x1</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The X location of the left corner</td>
 </tr>
 <tr>
-  <td><code>y1</code></td>
+  <td><code class="nolink">y1</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The Y location of the left corner</td>
 </tr>
 <tr>
-  <td><code>x2</code></td>
+  <td><code class="nolink">x2</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The X location of the right corner</td>
 </tr>
 <tr>
-  <td><code>y2</code></td>
+  <td><code class="nolink">y2</code></td>
+  <td><code class="nolink">float</code></td>
   <td>The Y location of the right corner</td>
 </tr>
 <tr>
-  <td><code>tile1</code></td>
+  <td><code class="nolink">tile1</code></td>
+  <td><code class="nolink">Tile</code></td>
   <td>The x,y location of the 1st corner as Tile Object</td>
 </tr>
 <tr>
-  <td><code>tile2</code></td>
+  <td><code class="nolink">tile2</code></td>
+  <td><code class="nolink">Tile</code></td>
   <td>The x,y location of the 2nd corner as Tile Object</td>
 </tr>
 <tr>
-  <td><code>unit_list</code></td>
+  <td><code class="nolink">unit_list</code></td>
+  <td><code class="nolink">List[Unit]</code></td>
   <td>(Optional) A list of units (Defaults to all units in the map, including GAIA (Trees etc.)</td>
 </tr>
 <tr>
-  <td><code>players</code></td>
+  <td><code class="nolink">players</code></td>
+  <td><code class="nolink">List[Union[int, PlayerId]]</code></td>
   <td>(Optional) A list of Players which units need to be selected from the selected area</td>
 </tr>
 <tr>
-  <td><code>ignore_players</code></td>
+  <td><code class="nolink">ignore_players</code></td>
+  <td><code class="nolink">List[PlayerId]</code></td>
   <td>(Optional) A list of Players which units need to be ignored from the selected area</td>
 </tr>
 </tbody>
@@ -1887,20 +1920,12 @@ When arguments are provided, they will override the corresponding values in the 
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>if not all 4 (x1, y1, x2 and y2) are used simultaneously. Or if both (tile1 and tile2) are not used simultaneously. Or if any of the 4 (x1, y1, x2, y2) is used together with any of (tile1, tile2). Use one or the other. Or if players and ignore_players are used simultaneously.</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  if not all 4 (x1, y1, x2 and y2) are used simultaneously.
+Or if both (tile1 and tile2) are not used simultaneously.
+Or if any of the 4 (x1, y1, x2, y2) is used together with any of (tile1, tile2). Use one or the other.
+Or if players and ignore_players are used simultaneously.</li>
+</ul>
 </div>
 
 
@@ -1942,16 +1967,19 @@ When arguments are provided, they will override the corresponding values in the 
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>unit</code></td>
+  <td><code class="nolink">unit</code></td>
+  <td><code class="nolink">Union[Unit, List[Unit]]</code></td>
   <td>The unit object which ownership will be changed</td>
 </tr>
 <tr>
-  <td><code>to_player</code></td>
+  <td><code class="nolink">to_player</code></td>
+  <td><code class="nolink">int | PlayerId</code></td>
   <td>The player that'll get ownership over the unit (using PlayerId enum)</td>
 </tr>
 </tbody>
@@ -2077,16 +2105,19 @@ which list to remove the unit from.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>reference_id</code></td>
+  <td><code class="nolink">reference_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The id of the unit. Note that this is NOT a unit constant (So NOT: UnitInfo.ARCHER)</td>
 </tr>
 <tr>
-  <td><code>unit</code></td>
+  <td><code class="nolink">unit</code></td>
+  <td><code class="nolink">Unit</code></td>
   <td>The Unit object to be removed.</td>
 </tr>
 </tbody>
@@ -2163,12 +2194,14 @@ which list to remove the unit from.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>start_id</code></td>
+  <td><code class="nolink">start_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The id to start returning</td>
 </tr>
 </tbody>

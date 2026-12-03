@@ -1975,16 +1975,19 @@ subclasses (e.g. <code>AoE2DEScenario</code>)</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code><a href="#AoE2Scenario.scenario_version">scenario_version</a></code></td>
+  <td><code class="nolink">scenario_version</code></td>
+  <td><code class="nolink">Union[str, Tuple[int, int]]</code></td>
   <td>The scenario version to generate</td>
 </tr>
 <tr>
-  <td><code><a href="#AoE2Scenario.game_version">game_version</a></code></td>
+  <td><code class="nolink">game_version</code></td>
+  <td><code class="nolink">str</code></td>
   <td></td>
 </tr>
 </tbody>
@@ -2085,20 +2088,24 @@ subclasses (e.g. <code>AoE2DEScenario</code>)</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>path</code></td>
+  <td><code class="nolink">path</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The path to the scenario file to create the object from</td>
 </tr>
 <tr>
-  <td><code><a href="#AoE2Scenario.game_version">game_version</a></code></td>
+  <td><code class="nolink">game_version</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The version of the game to create the object for</td>
 </tr>
 <tr>
-  <td><code><a href="#AoE2Scenario.name">name</a></code></td>
+  <td><code class="nolink">name</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The name given to this scenario (defaults to the filename without extension)</td>
 </tr>
 </tbody>
@@ -2155,20 +2162,24 @@ subclasses (e.g. <code>AoE2DEScenario</code>)</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code><a href="#AoE2Scenario.uuid">uuid</a></code></td>
+  <td><code class="nolink">uuid</code></td>
+  <td><code class="nolink">UUID</code></td>
   <td>The UUID of the scenario</td>
 </tr>
 <tr>
-  <td><code>obj</code></td>
+  <td><code class="nolink">obj</code></td>
+  <td><code class="nolink">AoE2Object</code></td>
   <td>An object related to a scenario</td>
 </tr>
 <tr>
-  <td><code><a href="#AoE2Scenario.name">name</a></code></td>
+  <td><code class="nolink">name</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The name of a scenario</td>
 </tr>
 </tbody>
@@ -2303,20 +2314,24 @@ Removing all references to an object will cause the memory to be cleared up.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>filename</code></td>
+  <td><code class="nolink">filename</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The location to write the file to</td>
 </tr>
 <tr>
-  <td><code>skip_reconstruction</code></td>
+  <td><code class="nolink">skip_reconstruction</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If reconstruction should be skipped. If true, this will ignore all changes made using the managers (For example all changes made using trigger_manager).</td>
 </tr>
 <tr>
-  <td><code>skip_validation</code></td>
+  <td><code class="nolink">skip_validation</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If validation should be skipped. If true, no blocking checks will be done when writing.</td>
 </tr>
 </tbody>
@@ -2324,20 +2339,10 @@ Removing all references to an object will cause the memory to be cleared up.</p>
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>if the setting DISABLE_ERROR_ON_OVERWRITING_SOURCE is not disabled and the source filename is the same as the filename being written to</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  if the setting DISABLE_ERROR_ON_OVERWRITING_SOURCE is not disabled and the source filename is
+the same as the filename being written to</li>
+</ul>
 </div>
 
 
@@ -2398,16 +2403,19 @@ ff ff ff ff                 garrisoned_in_id (1 * s32): -1
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>filename</code></td>
+  <td><code class="nolink">filename</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The filename to write the error file to</td>
 </tr>
 <tr>
-  <td><code>trail_generator</code></td>
+  <td><code class="nolink">trail_generator</code></td>
+  <td><code class="nolink">IncrementalGenerator</code></td>
   <td>Write all the bytes remaining in this generator as a trail</td>
 </tr>
 </tbody>

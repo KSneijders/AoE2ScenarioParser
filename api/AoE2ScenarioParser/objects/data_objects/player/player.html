@@ -1266,16 +1266,19 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.player<wbr>.player    </h
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>players</code></td>
+  <td><code class="nolink">players</code></td>
+  <td><code class="nolink">Union[PlayerId, int, List[Union[int, PlayerId]]]</code></td>
   <td>The player(s) to change</td>
 </tr>
 <tr>
-  <td><code><a href="#Player.diplomacy">diplomacy</a></code></td>
+  <td><code class="nolink">diplomacy</code></td>
+  <td><code class="nolink">DiplomacyState</code></td>
   <td>The diplomacy setting to set the player to</td>
 </tr>
 </tbody>

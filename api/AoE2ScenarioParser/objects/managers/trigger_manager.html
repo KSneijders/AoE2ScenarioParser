@@ -2101,40 +2101,49 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.trigger_manager    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>from_player</code></td>
+  <td><code class="nolink">from_player</code></td>
+  <td><code class="nolink">IntEnum</code></td>
   <td>The central player this trigger is created for. This is the player that will not get a copy.</td>
 </tr>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select.</td>
 </tr>
 <tr>
-  <td><code>change_from_player_only</code></td>
+  <td><code class="nolink">change_from_player_only</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  only change player attributes in effects and conditions that are equal to the player defined using the <code>from_player</code> parameter.</td>
 </tr>
 <tr>
-  <td><code>include_player_source</code></td>
+  <td><code class="nolink">include_player_source</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  allow player source attributes to be changed while copying. Player source attributes are attributes where a player is defined to perform an action such as create an object. If set to <code>False</code> these attributes will remain unchanged.</td>
 </tr>
 <tr>
-  <td><code>include_player_target</code></td>
+  <td><code class="nolink">include_player_target</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  allow player target attributes to be changed while copying. Player target attributes are attributes where a player is defined as the target such as change ownership or sending resources. If set to <code>False</code> these attributes will remain unchanged.</td>
 </tr>
 <tr>
-  <td><code>trigger_ce_lock</code></td>
+  <td><code class="nolink">trigger_ce_lock</code></td>
+  <td><code class="nolink">TriggerCELock | None</code></td>
   <td>The TriggerCELock object. Used to lock certain (types) of conditions or effects from being changed while copying.</td>
 </tr>
 <tr>
-  <td><code>include_gaia</code></td>
+  <td><code class="nolink">include_gaia</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If <code>True</code>,  GAIA is included in the copied list. (Also when <code>create_copy_for_players</code> is defined)</td>
 </tr>
 <tr>
-  <td><code>create_copy_for_players</code></td>
+  <td><code class="nolink">create_copy_for_players</code></td>
+  <td><code class="nolink">List[IntEnum]</code></td>
   <td>A list of Players to create a copy for. The <code>from_player</code> will be excluded from this list.</td>
 </tr>
 </tbody>
@@ -2150,20 +2159,10 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.trigger_manager    </h1>
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>if more than one trigger selection is used. Any of (trigger_index, display_index or trigger) Or if Both <code>include_player_source</code> and <code>include_player_target</code> are <code>False</code></td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  if more than one trigger selection is used. Any of (trigger_index, display_index or trigger)
+Or if Both <code>include_player_source</code> and <code>include_player_target</code> are <code>False</code></li>
+</ul>
 </div>
 
 
@@ -2220,20 +2219,24 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.trigger_manager    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select.</td>
 </tr>
 <tr>
-  <td><code>append_after_source</code></td>
+  <td><code class="nolink">append_after_source</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If the new trigger should be appended below the source trigger</td>
 </tr>
 <tr>
-  <td><code>add_suffix</code></td>
+  <td><code class="nolink">add_suffix</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If the text ' (copy)' should be added after the trigger</td>
 </tr>
 </tbody>
@@ -2374,44 +2377,54 @@ attributes with it. Trigger trees are triggers linked together using <code>(de)a
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>from_player</code></td>
+  <td><code class="nolink">from_player</code></td>
+  <td><code class="nolink">IntEnum</code></td>
   <td>The central player this trigger is created for. This is the player that will not get a copy.</td>
 </tr>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select.</td>
 </tr>
 <tr>
-  <td><code>change_from_player_only</code></td>
+  <td><code class="nolink">change_from_player_only</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  only change player attributes in effects and conditions that are equal to the player defined using the <code>from_player</code> parameter.</td>
 </tr>
 <tr>
-  <td><code>include_player_source</code></td>
+  <td><code class="nolink">include_player_source</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  allow player source attributes to be changed while copying. Player source attributes are attributes where a player is defined to perform an action such as create an object. If set to <code>False</code> these attributes will remain unchanged.</td>
 </tr>
 <tr>
-  <td><code>include_player_target</code></td>
+  <td><code class="nolink">include_player_target</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  allow player target attributes to be changed while copying. Player target attributes are attributes where a player is defined as the target such as change ownership or sending resources. If set to <code>False</code> these attributes will remain unchanged.</td>
 </tr>
 <tr>
-  <td><code>trigger_ce_lock</code></td>
+  <td><code class="nolink">trigger_ce_lock</code></td>
+  <td><code class="nolink">TriggerCELock | None</code></td>
   <td>The TriggerCELock object. Used to lock certain (types) of conditions or effects from being changed while copying.</td>
 </tr>
 <tr>
-  <td><code>include_gaia</code></td>
+  <td><code class="nolink">include_gaia</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If <code>True</code>,  GAIA is included in the copied list. (Also when <code>create_copy_for_players</code> is defined)</td>
 </tr>
 <tr>
-  <td><code>create_copy_for_players</code></td>
+  <td><code class="nolink">create_copy_for_players</code></td>
+  <td><code class="nolink">Optional[List[IntEnum]]</code></td>
   <td>A list of Players to create a copy for. The <code>from_player</code> will be excluded from this list.</td>
 </tr>
 <tr>
-  <td><code>group_triggers_by</code></td>
+  <td><code class="nolink">group_triggers_by</code></td>
+  <td><code class="nolink">GroupBy | None</code></td>
   <td>How to group the newly added triggers.</td>
 </tr>
 </tbody>
@@ -2493,16 +2506,19 @@ self.move_triggers([1, 4, 5, 6], 2)  # &lt;&lt; 2 is an INDEX, not the value
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_ids</code></td>
+  <td><code class="nolink">trigger_ids</code></td>
+  <td><code class="nolink">List[int]</code></td>
   <td>The trigger IDs to move</td>
 </tr>
 <tr>
-  <td><code>insert_index</code></td>
+  <td><code class="nolink">insert_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The index that defines where to insert the triggers</td>
 </tr>
 </tbody>
@@ -2599,12 +2615,14 @@ result in a different trigger after this function is called in comparison to bef
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>new_id_order</code></td>
+  <td><code class="nolink">new_id_order</code></td>
+  <td><code class="nolink">List[int]</code></td>
   <td>The new trigger order. Uses the current display order when left unused</td>
 </tr>
 </tbody>
@@ -2662,12 +2680,14 @@ result in a different trigger after this function is called in comparison to bef
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select</td>
 </tr>
 </tbody>
@@ -2757,32 +2777,39 @@ result in a different trigger after this function is called in comparison to bef
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select.</td>
 </tr>
 <tr>
-  <td><code>to_player</code></td>
+  <td><code class="nolink">to_player</code></td>
+  <td><code class="nolink">PlayerId</code></td>
   <td>The player the attributes are changed to.</td>
 </tr>
 <tr>
-  <td><code>only_change_from</code></td>
+  <td><code class="nolink">only_change_from</code></td>
+  <td><code class="nolink">PlayerId</code></td>
   <td>Can only change player attributes if the player is equal to the given value</td>
 </tr>
 <tr>
-  <td><code>include_player_source</code></td>
+  <td><code class="nolink">include_player_source</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  allow player source attributes to be changed while replacing. Player source attributes are attributes where a player is defined to perform an action such as create an object. If set to <code>False</code> these attributes will remain unchanged.</td>
 </tr>
 <tr>
-  <td><code>include_player_target</code></td>
+  <td><code class="nolink">include_player_target</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If set to <code>True</code>,  allow player target attributes to be changed while replacing. Player target attributes are attributes where a player is defined as the target such as change ownership or sending resources. If set to <code>False</code> these attributes will remain unchanged.</td>
 </tr>
 <tr>
-  <td><code>trigger_ce_lock</code></td>
+  <td><code class="nolink">trigger_ce_lock</code></td>
+  <td><code class="nolink">TriggerCELock</code></td>
   <td>The TriggerCELock object. Used to lock certain (types) of conditions or effects from being changed.</td>
 </tr>
 </tbody>
@@ -2872,68 +2899,84 @@ result in a different trigger after this function is called in comparison to bef
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>name</code></td>
+  <td><code class="nolink">name</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The name for the trigger</td>
 </tr>
 <tr>
-  <td><code>description</code></td>
+  <td><code class="nolink">description</code></td>
+  <td><code class="nolink">str | None</code></td>
   <td>The trigger description</td>
 </tr>
 <tr>
-  <td><code>description_stid</code></td>
+  <td><code class="nolink">description_stid</code></td>
+  <td><code class="nolink">int | None</code></td>
   <td>The trigger description string table ID</td>
 </tr>
 <tr>
-  <td><code>display_as_objective</code></td>
+  <td><code class="nolink">display_as_objective</code></td>
+  <td><code class="nolink">bool | None</code></td>
   <td>Display the trigger as objective</td>
 </tr>
 <tr>
-  <td><code>short_description</code></td>
+  <td><code class="nolink">short_description</code></td>
+  <td><code class="nolink">str | None</code></td>
   <td>The short trigger description</td>
 </tr>
 <tr>
-  <td><code>short_description_stid</code></td>
+  <td><code class="nolink">short_description_stid</code></td>
+  <td><code class="nolink">int | None</code></td>
   <td>The short trigger description string table ID</td>
 </tr>
 <tr>
-  <td><code>display_on_screen</code></td>
+  <td><code class="nolink">display_on_screen</code></td>
+  <td><code class="nolink">bool | None</code></td>
   <td>Display the trigger objective on screen</td>
 </tr>
 <tr>
-  <td><code>description_order</code></td>
+  <td><code class="nolink">description_order</code></td>
+  <td><code class="nolink">int | None</code></td>
   <td>?</td>
 </tr>
 <tr>
-  <td><code>enabled</code></td>
+  <td><code class="nolink">enabled</code></td>
+  <td><code class="nolink">bool | None</code></td>
   <td>If the trigger is enabled from the start.</td>
 </tr>
 <tr>
-  <td><code>looping</code></td>
+  <td><code class="nolink">looping</code></td>
+  <td><code class="nolink">bool | None</code></td>
   <td>If the trigger loops.</td>
 </tr>
 <tr>
-  <td><code>execute_on_load</code></td>
+  <td><code class="nolink">execute_on_load</code></td>
+  <td><code class="nolink">bool | None</code></td>
   <td>Run the trigger on map load.</td>
 </tr>
 <tr>
-  <td><code>header</code></td>
+  <td><code class="nolink">header</code></td>
+  <td><code class="nolink">bool | None</code></td>
   <td>Turn objective into header</td>
 </tr>
 <tr>
-  <td><code>mute_objectives</code></td>
+  <td><code class="nolink">mute_objectives</code></td>
+  <td><code class="nolink">bool | None</code></td>
   <td>Mute objectives</td>
 </tr>
 <tr>
-  <td><code>conditions</code></td>
+  <td><code class="nolink">conditions</code></td>
+  <td><code class="nolink">Optional[List]</code></td>
   <td>A list of condition managers</td>
 </tr>
 <tr>
-  <td><code>effects</code></td>
+  <td><code class="nolink">effects</code></td>
+  <td><code class="nolink">Optional[List]</code></td>
   <td>A list of effect managers</td>
 </tr>
 </tbody>
@@ -3007,20 +3050,24 @@ effects linked!</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code><a href="#TriggerManager.triggers">triggers</a></code></td>
+  <td><code class="nolink">triggers</code></td>
+  <td><code class="nolink">List[Trigger]</code></td>
   <td>The list of Trigger objects to be added</td>
 </tr>
 <tr>
-  <td><code>index</code></td>
+  <td><code class="nolink">index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The index where to insert the new triggers, will be added at the end when left unused.</td>
 </tr>
 <tr>
-  <td><code>deepcopy</code></td>
+  <td><code class="nolink">deepcopy</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If the given triggers need to be deep copied or not when importing. Can be useful to keep the reference alive between the source and target trigger the same when setting this to <code>False</code>.</td>
 </tr>
 </tbody>
@@ -3069,12 +3116,14 @@ effects linked!</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select.</td>
 </tr>
 </tbody>
@@ -3138,16 +3187,19 @@ effects linked!</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>name</code></td>
+  <td><code class="nolink">name</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The name for the variable</td>
 </tr>
 <tr>
-  <td><code>variable_id</code></td>
+  <td><code class="nolink">variable_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The ID of the variable. If left empty lowest available value will be used</td>
 </tr>
 </tbody>
@@ -3201,16 +3253,19 @@ effects linked!</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>variable_id</code></td>
+  <td><code class="nolink">variable_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The ID of the variable you want</td>
 </tr>
 <tr>
-  <td><code>variable_name</code></td>
+  <td><code class="nolink">variable_name</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The name of the variable you want</td>
 </tr>
 </tbody>
@@ -3255,12 +3310,14 @@ effects linked!</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select.</td>
 </tr>
 </tbody>
@@ -3323,12 +3380,14 @@ effects linked!</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_selects</code></td>
+  <td><code class="nolink">trigger_selects</code></td>
+  <td><code class="nolink">List[int | TriggerSelect]</code></td>
   <td>The list with trigger IDs</td>
 </tr>
 </tbody>
@@ -3511,12 +3570,14 @@ This includes all triggers and their conditions and effects.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger_select</code></td>
+  <td><code class="nolink">trigger_select</code></td>
+  <td><code class="nolink">int | TriggerSelect</code></td>
   <td>The ID of the trigger or an object used to identify which trigger to select.</td>
 </tr>
 </tbody>
@@ -3625,12 +3686,14 @@ This includes all triggers and their conditions and effects.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>trigger</code></td>
+  <td><code class="nolink">trigger</code></td>
+  <td><code class="nolink">Trigger</code></td>
   <td>The trigger object</td>
 </tr>
 </tbody>

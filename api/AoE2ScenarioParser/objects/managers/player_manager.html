@@ -1133,12 +1133,14 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.player_manager    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code><a href="#PlayerManager.players">players</a></code></td>
+  <td><code class="nolink">players</code></td>
+  <td><code class="nolink">List[PlayerId]</code></td>
   <td>A list of players, defaults to all players (incl GAIA) when left out</td>
 </tr>
 </tbody>
@@ -1188,16 +1190,19 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.player_manager    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>*args</code></td>
+  <td><code class="nolink">*args</code></td>
+  <td><code class="nolink">List[Union[int, PlayerId]]</code></td>
   <td>List(s) with player IDs that'll be set to the given diplomacy value</td>
 </tr>
 <tr>
-  <td><code>diplomacy</code></td>
+  <td><code class="nolink">diplomacy</code></td>
+  <td><code class="nolink">DiplomacyState</code></td>
   <td>The diplomacy to set the teams to. Defaults to ally.</td>
 </tr>
 </tbody>

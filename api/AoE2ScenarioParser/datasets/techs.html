@@ -4624,12 +4624,14 @@ The ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>tech_id</code></td>
+  <td><code class="nolink">tech_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The ID of the tech to get the TechInfo of</td>
 </tr>
 </tbody>
@@ -4710,12 +4712,14 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>tech_icon_id</code></td>
+  <td><code class="nolink">tech_icon_id</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The icon ID of the tech to get the TechInfo of</td>
 </tr>
 </tbody>
@@ -4935,20 +4939,24 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>exclude_castle_techs</code></td>
+  <td><code class="nolink">exclude_castle_techs</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>if set to <code>True</code>,  exclude the castle age techs</td>
 </tr>
 <tr>
-  <td><code>exclude_imp_techs</code></td>
+  <td><code class="nolink">exclude_imp_techs</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>if set to <code>True</code>,  exclude the imperial age techs</td>
 </tr>
 <tr>
-  <td><code>include_chronicles</code></td>
+  <td><code class="nolink">include_chronicles</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>if set to <code>True</code>, includes the chronicles techs</td>
 </tr>
 </tbody>
@@ -5107,20 +5115,24 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>exclude_castle_techs</code></td>
+  <td><code class="nolink">exclude_castle_techs</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>if set to <code>False</code>, excludes the castle unique unit techs from the list of techs returned</td>
 </tr>
 <tr>
-  <td><code>exclude_non_castle_techs</code></td>
+  <td><code class="nolink">exclude_non_castle_techs</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>if set to <code>False</code>, excludes the non castle unique unit techs from the list of techs returned</td>
 </tr>
 <tr>
-  <td><code>include_chronicles</code></td>
+  <td><code class="nolink">include_chronicles</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>if set to <code>True</code>, includes the chronicles techs to the list of techs returned</td>
 </tr>
 </tbody>
@@ -5191,12 +5203,14 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>ages</code></td>
+  <td><code class="nolink">ages</code></td>
+  <td><code class="nolink">Union[int, List[int]]</code></td>
   <td>a list of age IDs (IDs are located in the Age IntEnum dataset). If specified, only techs from these ages are returned. If unspecified, all ages' techs are returned</td>
 </tr>
 </tbody>
@@ -5274,12 +5288,14 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>ages</code></td>
+  <td><code class="nolink">ages</code></td>
+  <td><code class="nolink">Union[int, List[int]]</code></td>
   <td>a list of age IDs (IDs are located in the Age IntEnum dataset). If specified, only techs from these ages are returned. If unspecified, all ages' techs are returned</td>
 </tr>
 </tbody>
@@ -5352,12 +5368,14 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>ages</code></td>
+  <td><code class="nolink">ages</code></td>
+  <td><code class="nolink">Union[int, List[int]]</code></td>
   <td>The age ID (IDs are located in the Age IntEnum dataset). If specified, only techs from these ages are returned. If unspecified, all ages' techs are returned</td>
 </tr>
 </tbody>
@@ -5439,12 +5457,14 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>ages</code></td>
+  <td><code class="nolink">ages</code></td>
+  <td><code class="nolink">Union[int, List[int]]</code></td>
   <td>The age ID (IDs are located in the Age IntEnum dataset). If specified, only techs from these ages are returned. If unspecified, all ages' techs are returned</td>
 </tr>
 </tbody>
@@ -5542,16 +5562,19 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>ages</code></td>
+  <td><code class="nolink">ages</code></td>
+  <td><code class="nolink">Union[int, List[int]]</code></td>
   <td>The age ID (IDs are located in the Age IntEnum dataset). If specified, only techs from these ages are returned. If unspecified, all ages' techs are returned</td>
 </tr>
 <tr>
-  <td><code>buildings</code></td>
+  <td><code class="nolink">buildings</code></td>
+  <td><code class="nolink">Union[int, List[int]]</code></td>
   <td>The building ID for which the upgrades are needed. If unspecified, eco upgrades from all economic buildings (Mill, Mining Camp, Lumber Camp, Town Center and Market) are returned</td>
 </tr>
 </tbody>
@@ -5662,12 +5685,14 @@ The icon ID of the specified tech</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>include_chronicles</code></td>
+  <td><code class="nolink">include_chronicles</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>if set to <code>True</code>, includes the chronicles techs to the list of techs returned</td>
 </tr>
 </tbody>

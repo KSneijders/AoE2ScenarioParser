@@ -1310,16 +1310,19 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>effect_index</code></td>
+  <td><code class="nolink">effect_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The effect index of the effect to retrieve</td>
 </tr>
 <tr>
-  <td><code>display_index</code></td>
+  <td><code class="nolink">display_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The display index of the effect to retrieve</td>
 </tr>
 </tbody>
@@ -1327,24 +1330,10 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>If more than one parameter is used simultaneously</td>
-</tr>
-<tr>
-  <td><code>IndexError</code></td>
-  <td>If the effect could not be found</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  If more than one parameter is used simultaneously</li>
+<li><strong>IndexError:</strong>  If the effect could not be found</li>
+</ul>
 
 <h6 id="returns">Returns:</h6>
 
@@ -1399,16 +1388,19 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>condition_index</code></td>
+  <td><code class="nolink">condition_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The condition index of the condition to retrieve</td>
 </tr>
 <tr>
-  <td><code>display_index</code></td>
+  <td><code class="nolink">display_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The display index of the condition to retrieve</td>
 </tr>
 </tbody>
@@ -1416,24 +1408,10 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>If more than one parameter is used simultaneously</td>
-</tr>
-<tr>
-  <td><code>IndexError</code></td>
-  <td>If the condition could not be found</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  If more than one parameter is used simultaneously</li>
+<li><strong>IndexError:</strong>  If the condition could not be found</li>
+</ul>
 
 <h6 id="returns">Returns:</h6>
 
@@ -1493,20 +1471,24 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>effect_index</code></td>
+  <td><code class="nolink">effect_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The effect index of the condition to remove</td>
 </tr>
 <tr>
-  <td><code>display_index</code></td>
+  <td><code class="nolink">display_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The display index of the condition to remove</td>
 </tr>
 <tr>
-  <td><code>effect</code></td>
+  <td><code class="nolink">effect</code></td>
+  <td><code class="nolink">Effect</code></td>
   <td>A reference to the effect object to remove from this trigger</td>
 </tr>
 </tbody>
@@ -1514,20 +1496,9 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>If more than one parameter is used simultaneously</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  If more than one parameter is used simultaneously</li>
+</ul>
 </div>
 
 
@@ -1583,20 +1554,24 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>condition_index</code></td>
+  <td><code class="nolink">condition_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The condition index of the condition to remove</td>
 </tr>
 <tr>
-  <td><code>display_index</code></td>
+  <td><code class="nolink">display_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The display index of the condition to remove</td>
 </tr>
 <tr>
-  <td><code>condition</code></td>
+  <td><code class="nolink">condition</code></td>
+  <td><code class="nolink">Condition</code></td>
   <td>A reference to the condition object to remove from this trigger</td>
 </tr>
 </tbody>
@@ -1604,20 +1579,9 @@ AoE2ScenarioParser<wbr>.objects<wbr>.data_objects<wbr>.trigger    </h1>
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>If more than one parameter is used simultaneously</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  If more than one parameter is used simultaneously</li>
+</ul>
 </div>
 
 
@@ -1718,12 +1682,14 @@ This includes all the content within the conditions and effects of this trigger.
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>include_trigger_definition</code></td>
+  <td><code class="nolink">include_trigger_definition</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If the trigger meta-data should be added by this function</td>
 </tr>
 </tbody>

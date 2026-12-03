@@ -838,20 +838,24 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.map_manager    </h1>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>x</code></td>
+  <td><code class="nolink">x</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The x coordinate of the wanted tile (used together with y)</td>
 </tr>
 <tr>
-  <td><code>y</code></td>
+  <td><code class="nolink">y</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The y coordinate of the wanted tile (used together with x)</td>
 </tr>
 <tr>
-  <td><code>i</code></td>
+  <td><code class="nolink">i</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The index of the wanted tile</td>
 </tr>
 </tbody>
@@ -859,24 +863,10 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.map_manager    </h1>
 
 <h6 id="raises">Raises:</h6>
 
-<table>
-<thead>
-<tr>
-  <th>Exception</th>
-  <th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>If parameters (<code>x</code> and/or <code>y</code>) and <code>i</code> are all set</td>
-</tr>
-<tr>
-  <td><code>ValueError</code></td>
-  <td>If the index requested is outside the index range of the terrain tiles</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>ValueError:</strong>  If parameters (<code>x</code> and/or <code>y</code>) and <code>i</code> are all set</li>
+<li><strong>ValueError:</strong>  If the index requested is outside the index range of the terrain tiles</li>
+</ul>
 
 <h6 id="returns">Returns:</h6>
 
@@ -927,20 +917,24 @@ If the index is outside the map, <code>None</code> is returned instead of an err
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>x</code></td>
+  <td><code class="nolink">x</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The x coordinate of the wanted tile (used together with y)</td>
 </tr>
 <tr>
-  <td><code>y</code></td>
+  <td><code class="nolink">y</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The y coordinate of the wanted tile (used together with x)</td>
 </tr>
 <tr>
-  <td><code>i</code></td>
+  <td><code class="nolink">i</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The index of the wanted tile</td>
 </tr>
 </tbody>
@@ -994,24 +988,29 @@ If the index is outside the map, <code>None</code> is returned instead of an err
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>x1</code></td>
+  <td><code class="nolink">x1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The x1 coordinate of the square</td>
 </tr>
 <tr>
-  <td><code>y1</code></td>
+  <td><code class="nolink">y1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The y1 coordinate of the square</td>
 </tr>
 <tr>
-  <td><code>x2</code></td>
+  <td><code class="nolink">x2</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The x2 coordinate of the square</td>
 </tr>
 <tr>
-  <td><code>y2</code></td>
+  <td><code class="nolink">y2</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The y2 coordinate of the square</td>
 </tr>
 </tbody>
@@ -1065,24 +1064,29 @@ If the index is outside the map, <code>None</code> is returned instead of an err
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>x1</code></td>
+  <td><code class="nolink">x1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The x1 coordinate of the square</td>
 </tr>
 <tr>
-  <td><code>y1</code></td>
+  <td><code class="nolink">y1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The y1 coordinate of the square</td>
 </tr>
 <tr>
-  <td><code>x2</code></td>
+  <td><code class="nolink">x2</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The x2 coordinate of the square</td>
 </tr>
 <tr>
-  <td><code>y2</code></td>
+  <td><code class="nolink">y2</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The y2 coordinate of the square</td>
 </tr>
 </tbody>
@@ -1164,28 +1168,34 @@ all tiles around it are adjusted accordingly.</p>
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>elevation</code></td>
+  <td><code class="nolink">elevation</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The elevation to create at the coordinates</td>
 </tr>
 <tr>
-  <td><code>x1</code></td>
+  <td><code class="nolink">x1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The x coordinate of the west corner</td>
 </tr>
 <tr>
-  <td><code>y1</code></td>
+  <td><code class="nolink">y1</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The y coordinate of the west corner</td>
 </tr>
 <tr>
-  <td><code>x2</code></td>
+  <td><code class="nolink">x2</code></td>
+  <td><code class="nolink">int | None</code></td>
   <td>The x coordinate of the east corner</td>
 </tr>
 <tr>
-  <td><code>y2</code></td>
+  <td><code class="nolink">y2</code></td>
+  <td><code class="nolink">int | None</code></td>
   <td>The y coordinate of the east corner</td>
 </tr>
 </tbody>

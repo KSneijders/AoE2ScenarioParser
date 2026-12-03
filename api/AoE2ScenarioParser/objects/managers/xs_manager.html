@@ -716,12 +716,14 @@ Keep in mind that moving triggers like this might take some time when you have a
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>insert_index</code></td>
+  <td><code class="nolink">insert_index</code></td>
+  <td><code class="nolink">int</code></td>
   <td>The index where the xs trigger is added. Will be added at the end of the list if left empty</td>
 </tr>
 </tbody>
@@ -775,20 +777,24 @@ Keep in mind that moving triggers like this might take some time when you have a
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>xs_file_path</code></td>
+  <td><code class="nolink">xs_file_path</code></td>
+  <td><code class="nolink">str</code></td>
   <td>Path to an XS file</td>
 </tr>
 <tr>
-  <td><code>xs_string</code></td>
+  <td><code class="nolink">xs_string</code></td>
+  <td><code class="nolink">str</code></td>
   <td>Raw XS</td>
 </tr>
 <tr>
-  <td><code><a href="#XsManager.validate">validate</a></code></td>
+  <td><code class="nolink">validate</code></td>
+  <td><code class="nolink">bool</code></td>
   <td>If the given XS code should be validated using <code>Alian713/xs-check</code> → <a href="https://github.com/Divy1211/xs-check">https://github.com/Divy1211/xs-check</a></td>
 </tr>
 </tbody>
@@ -849,16 +855,19 @@ Keep in mind that moving triggers like this might take some time when you have a
 <thead>
 <tr>
   <th>Name</th>
+  <th>Type</th>
   <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td><code>xs</code></td>
+  <td><code class="nolink">xs</code></td>
+  <td><code class="nolink">str</code></td>
   <td>The XS string (not file path) to validate</td>
 </tr>
 <tr>
-  <td><code>xs_path</code></td>
+  <td><code class="nolink">xs_path</code></td>
+  <td><code class="nolink">Union[Path, str]</code></td>
   <td>A path to an XS file</td>
 </tr>
 </tbody>
