@@ -13,3 +13,11 @@ nav.pdoc > div > ul > li > strong {
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
+
+/* Horizontal rule between functions, methods and attributes */
+.pdoc .classattr + .classattr,
+.pdoc section + section {
+    border-top: 1px solid var(--accent2);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}

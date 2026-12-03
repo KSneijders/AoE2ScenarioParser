@@ -11,7 +11,7 @@
     <style>/*! theme.css */:root{--pdoc-background:#212529;}.pdoc{--text:#f7f7f7;--muted:#9d9d9d;--link:#58a6ff;--link-hover:#3989ff;--code:#333;--active:#555;--accent:#343434;--accent2:#555;--nav-hover:rgba(0, 0, 0, 0.1);--name:#77C1FF;--def:#0cdd0c;--annotation:#00c037;}</style>
     <style>/*! layout.css */html, body{width:100%;height:100%;}html, main{scroll-behavior:smooth;}body{background-color:var(--pdoc-background);}@media (max-width:769px){#navtoggle{cursor:pointer;position:absolute;width:50px;height:40px;top:1rem;right:1rem;border-color:var(--text);color:var(--text);display:flex;opacity:0.8;z-index:999;}#navtoggle:hover{opacity:1;}#togglestate + div{display:none;}#togglestate:checked + div{display:inherit;}main, header{padding:2rem 3vw;}header + main{margin-top:-3rem;}.git-button{display:none !important;}nav input[type="search"]{max-width:77%;}nav input[type="search"]:first-child{margin-top:-6px;}nav input[type="search"]:valid ~ *{display:none !important;}}@media (min-width:770px){:root{--sidebar-width:clamp(12.5rem, 28vw, 22rem);}nav{position:fixed;overflow:auto;height:100vh;width:var(--sidebar-width);}main, header{padding:3rem 2rem 3rem calc(var(--sidebar-width) + 3rem);width:calc(54rem + var(--sidebar-width));max-width:100%;}header + main{margin-top:-4rem;}#navtoggle{display:none;}}#togglestate{position:absolute;height:0;opacity:0;}nav.pdoc{--pad:clamp(0.5rem, 2vw, 1.75rem);--indent:1.5rem;background-color:var(--accent);border-right:1px solid var(--accent2);box-shadow:0 0 20px rgba(50, 50, 50, .2) inset;padding:0 0 0 var(--pad);overflow-wrap:anywhere;scrollbar-width:thin; scrollbar-color:var(--accent2) transparent; z-index:1}nav.pdoc::-webkit-scrollbar{width:.4rem; }nav.pdoc::-webkit-scrollbar-thumb{background-color:var(--accent2); }nav.pdoc > div{padding:var(--pad) 0;}nav.pdoc .module-list-button{display:inline-flex;align-items:center;color:var(--text);border-color:var(--muted);margin-bottom:1rem;}nav.pdoc .module-list-button:hover{border-color:var(--text);}nav.pdoc input[type=search]{display:block;outline-offset:0;width:calc(100% - var(--pad));}nav.pdoc .logo{max-width:calc(100% - var(--pad));max-height:35vh;display:block;margin:0 auto 1rem;transform:translate(calc(-.5 * var(--pad)), 0);}nav.pdoc ul{list-style:none;padding-left:0;}nav.pdoc > div > ul{margin-left:calc(0px - var(--pad));}nav.pdoc li a{padding:.2rem 0 .2rem calc(var(--pad) + var(--indent));}nav.pdoc > div > ul > li > a{padding-left:var(--pad);}nav.pdoc li{transition:all 100ms;}nav.pdoc li:hover{background-color:var(--nav-hover);}nav.pdoc a, nav.pdoc a:hover{color:var(--text);}nav.pdoc a{display:block;}nav.pdoc > h2:first-of-type{margin-top:1.5rem;}nav.pdoc .class:before{content:"class ";color:var(--muted);}nav.pdoc .function:after{content:"()";color:var(--muted);}nav.pdoc footer:before{content:"";display:block;width:calc(100% - var(--pad));border-top:solid var(--accent2) 1px;margin-top:1.5rem;padding-top:.5rem;}nav.pdoc footer{font-size:small;}</style>
     <style>/*! content.css */.pdoc{color:var(--text);box-sizing:border-box;line-height:1.5;background:none;}.pdoc .pdoc-button{cursor:pointer;display:inline-block;border:solid black 1px;border-radius:2px;font-size:.75rem;padding:calc(0.5em - 1px) 1em;transition:100ms all;}.pdoc .alert{padding:1rem 1rem 1rem calc(1.5rem + 24px);border:1px solid transparent;border-radius:.25rem;background-repeat:no-repeat;background-position:.75rem center;margin-bottom:1rem;}.pdoc .alert > em{display:none;}.pdoc .alert > *:last-child{margin-bottom:0;}.pdoc .alert.note {color:#084298;background-color:#cfe2ff;border-color:#b6d4fe;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23084298%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2016A8%208%200%201%200%208%200a8%208%200%200%200%200%2016zm.93-9.412-1%204.705c-.07.34.029.533.304.533.194%200%20.487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703%200-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381%202.29-.287zM8%205.5a1%201%200%201%201%200-2%201%201%200%200%201%200%202z%22/%3E%3C/svg%3E");}.pdoc .alert.warning{color:#664d03;background-color:#fff3cd;border-color:#ffecb5;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23664d03%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8.982%201.566a1.13%201.13%200%200%200-1.96%200L.165%2013.233c-.457.778.091%201.767.98%201.767h13.713c.889%200%201.438-.99.98-1.767L8.982%201.566zM8%205c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%205.995A.905.905%200%200%201%208%205zm.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2z%22/%3E%3C/svg%3E");}.pdoc .alert.danger{color:#842029;background-color:#f8d7da;border-color:#f5c2c7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23842029%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5.52.359A.5.5%200%200%201%206%200h4a.5.5%200%200%201%20.474.658L8.694%206H12.5a.5.5%200%200%201%20.395.807l-7%209a.5.5%200%200%201-.873-.454L6.823%209.5H3.5a.5.5%200%200%201-.48-.641l2.5-8.5z%22/%3E%3C/svg%3E");}.pdoc .visually-hidden{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0, 0, 0, 0) !important;white-space:nowrap !important;border:0 !important;}.pdoc h1, .pdoc h2, .pdoc h3{font-weight:300;margin:.3em 0;padding:.2em 0;}.pdoc > section:not(.module-info) h1{font-size:1.5rem;font-weight:500;}.pdoc > section:not(.module-info) h2{font-size:1.4rem;font-weight:500;}.pdoc > section:not(.module-info) h3{font-size:1.3rem;font-weight:500;}.pdoc > section:not(.module-info) h4{font-size:1.2rem;}.pdoc > section:not(.module-info) h5{font-size:1.1rem;}.pdoc a{text-decoration:none;color:var(--link);}.pdoc a:hover{color:var(--link-hover);}.pdoc blockquote{margin-left:2rem;}.pdoc pre{border-top:1px solid var(--accent2);border-bottom:1px solid var(--accent2);margin-top:0;margin-bottom:1em;padding:.5rem 0 .5rem .5rem;overflow-x:auto;background-color:var(--code);}.pdoc code{color:var(--text);padding:.2em .4em;margin:0;font-size:85%;background-color:var(--accent);border-radius:6px;}.pdoc a > code{color:inherit;}.pdoc pre > code{display:inline-block;font-size:inherit;background:none;border:none;padding:0;}.pdoc > section:not(.module-info){margin-bottom:1.5rem;}.pdoc .modulename{margin-top:0;font-weight:bold;}.pdoc .modulename a{color:var(--link);transition:100ms all;}.pdoc .git-button{float:right;border:solid var(--link) 1px;}.pdoc .git-button:hover{background-color:var(--link);color:var(--pdoc-background);}.view-source-toggle-state,.view-source-toggle-state ~ .pdoc-code{display:none;}.view-source-toggle-state:checked ~ .pdoc-code{display:block;}.view-source-button{display:inline-block;float:right;font-size:.75rem;line-height:1.5rem;color:var(--muted);padding:0 .4rem 0 1.3rem;cursor:pointer;text-indent:-2px;}.view-source-button > span{visibility:hidden;}.module-info .view-source-button{float:none;display:flex;justify-content:flex-end;margin:-1.2rem .4rem -.2rem 0;}.view-source-button::before{position:absolute;content:"View Source";display:list-item;list-style-type:disclosure-closed;}.view-source-toggle-state:checked ~ .attr .view-source-button::before,.view-source-toggle-state:checked ~ .view-source-button::before{list-style-type:disclosure-open;}.pdoc .docstring{margin-bottom:1.5rem;}.pdoc section:not(.module-info) .docstring{margin-left:clamp(0rem, 5vw - 2rem, 1rem);}.pdoc .docstring .pdoc-code{margin-left:1em;margin-right:1em;}.pdoc h1:target,.pdoc h2:target,.pdoc h3:target,.pdoc h4:target,.pdoc h5:target,.pdoc h6:target,.pdoc .pdoc-code > pre > span:target{background-color:var(--active);box-shadow:-1rem 0 0 0 var(--active);}.pdoc .pdoc-code > pre > span:target{display:block;}.pdoc div:target > .attr,.pdoc section:target > .attr,.pdoc dd:target > a{background-color:var(--active);}.pdoc *{scroll-margin:2rem;}.pdoc .pdoc-code .linenos{user-select:none;}.pdoc .attr:hover{filter:contrast(0.95);}.pdoc section, .pdoc .classattr{position:relative;}.pdoc .headerlink{--width:clamp(1rem, 3vw, 2rem);position:absolute;top:0;left:calc(0rem - var(--width));transition:all 100ms ease-in-out;opacity:0;}.pdoc .headerlink::before{content:"#";display:block;text-align:center;width:var(--width);height:2.3rem;line-height:2.3rem;font-size:1.5rem;}.pdoc .attr:hover ~ .headerlink,.pdoc *:target > .headerlink,.pdoc .headerlink:hover{opacity:1;}.pdoc .attr{display:block;margin:.5rem 0 .5rem;padding:.4rem .4rem .4rem 1rem;background-color:var(--accent);overflow-x:auto;}.pdoc .classattr{margin-left:2rem;}.pdoc .name{color:var(--name);font-weight:bold;}.pdoc .def{color:var(--def);font-weight:bold;}.pdoc .signature{background-color:transparent;}.pdoc .param, .pdoc .return-annotation{white-space:pre;}.pdoc .signature.multiline .param{display:block;}.pdoc .signature.condensed .param{display:inline-block;}.pdoc .annotation{color:var(--annotation);}.pdoc .view-value-toggle-state,.pdoc .view-value-toggle-state ~ .default_value{display:none;}.pdoc .view-value-toggle-state:checked ~ .default_value{display:inherit;}.pdoc .view-value-button{font-size:.5rem;vertical-align:middle;border-style:dashed;margin-top:-0.1rem;}.pdoc .view-value-button:hover{background:white;}.pdoc .view-value-button::before{content:"show";text-align:center;width:2.2em;display:inline-block;}.pdoc .view-value-toggle-state:checked ~ .view-value-button::before{content:"hide";}.pdoc .inherited{margin-left:2rem;}.pdoc .inherited dt{font-weight:700;}.pdoc .inherited dt, .pdoc .inherited dd{display:inline;margin-left:0;margin-bottom:.5rem;}.pdoc .inherited dd:not(:last-child):after{content:", ";}.pdoc .inherited .class:before{content:"class ";}.pdoc .inherited .function a:after{content:"()";}.pdoc .search-result .docstring{overflow:auto;max-height:25vh;}.pdoc .search-result.focused > .attr{background-color:var(--active);}.pdoc .attribution{margin-top:2rem;display:block;opacity:0.5;transition:all 200ms;filter:grayscale(100%);}.pdoc .attribution:hover{opacity:1;filter:grayscale(0%);}.pdoc .attribution img{margin-left:5px;height:35px;vertical-align:middle;width:70px;transition:all 200ms;}.pdoc table{display:block;width:max-content;max-width:100%;overflow:auto;margin-bottom:1rem;}.pdoc table th{font-weight:600;}.pdoc table th, .pdoc table td{padding:6px 13px;border:1px solid var(--accent2);}</style>
-    <style>/*! custom.css */nav.pdoc h2{padding-left:var(--pad);}nav.pdoc > div > ul > li > strong{display:block;padding-left:var(--pad);padding-top:0.75rem;padding-bottom:0.2rem;color:var(--muted);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;}</style></head>
+    <style>/*! custom.css */nav.pdoc h2{padding-left:var(--pad);}nav.pdoc > div > ul > li > strong{display:block;padding-left:var(--pad);padding-top:0.75rem;padding-bottom:0.2rem;color:var(--muted);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;}.pdoc .classattr + .classattr,.pdoc section + section{border-top:1px solid var(--accent2);padding-top:1rem;margin-top:1rem;}</style></head>
 <body>
     <nav class="pdoc">
         <label id="navtoggle" for="togglestate" class="pdoc-button"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke-linecap='round' stroke="currentColor" stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg></label>
@@ -2695,15 +2695,50 @@ AoE2ScenarioParser<wbr>.objects<wbr>.support<wbr>.area    </h1>
 
 <p><strong>Please note</strong>: Setting a <code><a href="#Area.uuid">uuid</a></code> will always overwrite the <code><a href="#Area.map_size">map_size</a></code> attribute, even if it's not <code>None</code>.</p>
 
-<p>Args:
-    map_size: The size of the map this area object will handle
-    uuid: The UUID of the scenario this area belongs to
-    x1: The X location of the left corner
-    y1: The Y location of the left corner
-    x2: The X location of the right corner
-    y2: The Y location of the right corner
-    corner1: The location of the left corner
-    corner2: The location of the right corner</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code><a href="#Area.map_size">map_size</a></code></td>
+  <td>The size of the map this area object will handle</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.uuid">uuid</a></code></td>
+  <td>The UUID of the scenario this area belongs to</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.x1">x1</a></code></td>
+  <td>The X location of the left corner</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.y1">y1</a></code></td>
+  <td>The Y location of the left corner</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.x2">x2</a></code></td>
+  <td>The X location of the right corner</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.y2">y2</a></code></td>
+  <td>The Y location of the right corner</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.corner1">corner1</a></code></td>
+  <td>The location of the left corner</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.corner2">corner2</a></code></td>
+  <td>The location of the right corner</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -3053,8 +3088,22 @@ AoE2ScenarioParser<wbr>.objects<wbr>.support<wbr>.area    </h1>
 
             <div class="docstring"><p>Associate area with scenario. Saves scenario UUID in this area object.</p>
 
-<p>Args:
-    scenario: The scenario to associate with</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>scenario</code></td>
+  <td>The scenario to associate with</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -3099,22 +3148,41 @@ AoE2ScenarioParser<wbr>.objects<wbr>.support<wbr>.area    </h1>
 
             <div class="docstring"><p>Converts the selection to an OrderedSet of (x, y) coordinates</p>
 
-<p>Args:
-    as_terrain: If the returning coordinates should be Tile objects or Terrain Tiles. If <code>True</code> the coordinates
-        are returned as TerrainTiles.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    An OrderedSet of Tiles ((x, y) named tuple) of the selection.</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>as_terrain</code></td>
+  <td>If the returning coordinates should be Tile objects or Terrain Tiles. If <code>True</code> the coordinates are returned as TerrainTiles.</td>
+</tr>
+</tbody>
+</table>
 
-<p>Examples:
-    The selection: <code>((3,3), (5,5))</code> would result in an OrderedSet with a length of 9::</p>
+<h6 id="returns">Returns:</h6>
 
-<pre><code>    [
-        (3,3), (4,3)  ...,
-        ...,   ...,   ...,
-        ...,   (4,5), (5,5)
-    ]
+<blockquote>
+  <p>An OrderedSet of Tiles ((x, y) named tuple) of the selection.</p>
+</blockquote>
+
+<h6 id="examples">Examples:</h6>
+
+<blockquote>
+  <p>The selection: <code>((3,3), (5,5))</code> would result in an OrderedSet with a length of 9::</p>
+
+<pre><code>[
+    (3,3), (4,3)  ...,
+    ...,   ...,   ...,
+    ...,   (4,5), (5,5)
+]
 </code></pre>
+</blockquote>
 </div>
 
 
@@ -3175,12 +3243,28 @@ The separation between chunks is based on if they're connected to each other.
 So the tiles must share an edge (i.e. they should be non-diagonal).
 (With exceptions like grid state when using gap_size = 0)</p>
 
-<p>Args:
-    as_terrain: If the returning coordinates should be Tile objects or Terrain Tiles. If <code>True</code> the coordinates
-        are returned as TerrainTiles.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    A list of OrderedSets with Tiles ((x, y) named tuple) of the selection.</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>as_terrain</code></td>
+  <td>If the returning coordinates should be Tile objects or Terrain Tiles. If <code>True</code> the coordinates are returned as TerrainTiles.</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>A list of OrderedSets with Tiles ((x, y) named tuple) of the selection.</p>
+</blockquote>
 </div>
 
 
@@ -3217,8 +3301,11 @@ The separation between chunks is based on if they're connected to each other.
 So the tiles must share an edge (i.e. they should be non-diagonal).
 (With exceptions like grid state when using gap_size = 0)</p>
 
-<p>Returns:
-    A list with Area objects based on the selection.</p>
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>A list with Area objects based on the selection.</p>
+</blockquote>
 </div>
 
 
@@ -3257,16 +3344,36 @@ So the tiles must share an edge (i.e. they should be non-diagonal).
             <div class="docstring"><p>Converts the 2 corners of the selection to area keys for use in effects etc.
 This can be used by adding double stars (**) before this function.</p>
 
-<p>Usage:
-    The selection: <code>((3,3), (5,5))</code> would result in a dict that looks like:
-        <code>{'area_x1': 3, 'area_y1': 3, 'area_x2': 5, 'area_y2': 5}</code>
-    Then do: <code>**area.to_dict()</code> in a function that accepts area tiles</p>
+<h6 id="usage">Usage:</h6>
 
-<p>Args:
-    prefix: The prefix of the string before 'x1' (e.g. prefix="coord_" will result in: "coord_x1" as key)</p>
+<blockquote>
+  <p>The selection: <code>((3,3), (5,5))</code> would result in a dict that looks like:
+      <code>{'area_x1': 3, 'area_y1': 3, 'area_x2': 5, 'area_y2': 5}</code>
+  Then do: <code>**area.to_dict()</code> in a function that accepts area tiles</p>
+</blockquote>
 
-<p>Returns:
-    A dict with area_x1, area_y1, area_x2, area_y2 as keys and their respective values (if prefix is unchanged).</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>prefix</code></td>
+  <td>The prefix of the string before 'x1' (e.g. prefix="coord_" will result in: "coord_x1" as key)</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>A dict with area_x1, area_y1, area_x2, area_y2 as keys and their respective values (if prefix is unchanged).</p>
+</blockquote>
 </div>
 
 
@@ -3523,13 +3630,36 @@ This can be used by adding double stars (**) before this function.</p>
 
             <div class="docstring"><p>Sets the area object to only use the edge of the selection</p>
 
-<p>Args:
-    line_width: The width of the x &amp; y edge line
-    line_width_x: The width of the x edge line
-    line_width_y: The width of the y edge line</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    This area object</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>line_width</code></td>
+  <td>The width of the x &amp; y edge line</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.line_width_x">line_width_x</a></code></td>
+  <td>The width of the x edge line</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.line_width_y">line_width_y</a></code></td>
+  <td>The width of the y edge line</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>This area object</p>
+</blockquote>
 </div>
 
 
@@ -3565,13 +3695,36 @@ This can be used by adding double stars (**) before this function.</p>
 
             <div class="docstring"><p>Sets the area object to only use the corners pattern within the selection.</p>
 
-<p>Args:
-    corner_size: The size along both the x and y-axis of the corner areas
-    corner_size_x: The size along the x-axis of the corner areas
-    corner_size_y: The size along the y-axis of the corner areas</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    This area object</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>corner_size</code></td>
+  <td>The size along both the x and y-axis of the corner areas</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.corner_size_x">corner_size_x</a></code></td>
+  <td>The size along the x-axis of the corner areas</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.corner_size_y">corner_size_y</a></code></td>
+  <td>The size along the y-axis of the corner areas</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>This area object</p>
+</blockquote>
 </div>
 
 
@@ -3620,16 +3773,48 @@ This can be used by adding double stars (**) before this function.</p>
 
             <div class="docstring"><p>Sets the area object to use a grid pattern within the selection.</p>
 
-<p>Args:
-    block_size: The size of the gaps between lines
-    gap_size: The width of the grid lines
-    block_size_x: The size of the x gaps between lines
-    block_size_y: The size of the y gaps between lines
-    gap_size_x: The width of the x grid lines
-    gap_size_y: The width of the y grid lines</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    This area object</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>block_size</code></td>
+  <td>The size of the gaps between lines</td>
+</tr>
+<tr>
+  <td><code>gap_size</code></td>
+  <td>The width of the grid lines</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.block_size_x">block_size_x</a></code></td>
+  <td>The size of the x gaps between lines</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.block_size_y">block_size_y</a></code></td>
+  <td>The size of the y gaps between lines</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.gap_size_x">gap_size_x</a></code></td>
+  <td>The width of the x grid lines</td>
+</tr>
+<tr>
+  <td><code><a href="#Area.gap_size_y">gap_size_y</a></code></td>
+  <td>The width of the y grid lines</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>This area object</p>
+</blockquote>
 </div>
 
 
@@ -3667,13 +3852,36 @@ This can be used by adding double stars (**) before this function.</p>
 
             <div class="docstring"><p>Sets the area object to use a lines pattern within the selection.</p>
 
-<p>Args:
-    axis: The axis the lines should follow. Can either be "x" or "y"
-    gap_size: The size of the gaps between lines
-    line_width: The width of the x &amp; y lines</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    This area object</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code><a href="#Area.axis">axis</a></code></td>
+  <td>The axis the lines should follow. Can either be "x" or "y"</td>
+</tr>
+<tr>
+  <td><code>gap_size</code></td>
+  <td>The size of the gaps between lines</td>
+</tr>
+<tr>
+  <td><code>line_width</code></td>
+  <td>The width of the x &amp; y lines</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>This area object</p>
+</blockquote>
 </div>
 
 
@@ -3812,8 +4020,11 @@ selection. When used with the fill state an empty set is returned.</p>
 
             <div class="docstring"><p>Sets multiple attributes to the corresponding values.</p>
 
-<p>Returns:
-    This area object</p>
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>This area object</p>
+</blockquote>
 </div>
 
 
@@ -3940,9 +4151,26 @@ will become <code>((3,3), (5,5))</code></p>
 <p>With an anchor, that corner stays in place and only the opposite sides move. If the expansion hits the edge of
 the map, it's clamped, so the resulting size can be smaller than <code>n</code>.</p>
 
-<p>Args:
-    n: The new width and height
-    anchor: The corner which should stay in place (<code>'west'</code>, <code>'north'</code>, <code>'east'</code> or <code>'south'</code>)</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>n</code></td>
+  <td>The new width and height</td>
+</tr>
+<tr>
+  <td><code>anchor</code></td>
+  <td>The corner which should stay in place (<code>'west'</code>, <code>'north'</code>, <code>'east'</code> or <code>'south'</code>)</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -3994,9 +4222,26 @@ on the other side.</p>
 <p>With an anchor, that side stays in place and only the other side moves. If the expansion hits the edge of
 the map, it's clamped, so the resulting height can be smaller than <code>n</code>.</p>
 
-<p>Args:
-    n: The new height
-    anchor: The side which should stay in place (<code>'y1'</code> or <code>'y2'</code>)</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>n</code></td>
+  <td>The new height</td>
+</tr>
+<tr>
+  <td><code>anchor</code></td>
+  <td>The side which should stay in place (<code>'y1'</code> or <code>'y2'</code>)</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -4048,9 +4293,26 @@ on the other side.</p>
 <p>With an anchor, that side stays in place and only the other side moves. If the expansion hits the edge of
 the map, it's clamped, so the resulting width can be smaller than <code>n</code>.</p>
 
-<p>Args:
-    n: The new width
-    anchor: The side which should stay in place (<code>'x1'</code> or <code>'x2'</code>)</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>n</code></td>
+  <td>The new width</td>
+</tr>
+<tr>
+  <td><code>anchor</code></td>
+  <td>The side which should stay in place (<code>'x1'</code> or <code>'x2'</code>)</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -4526,13 +4788,36 @@ A value of <code>-1</code> is considered unset (like in effects and conditions),
 
             <div class="docstring"><p>If a given (x,y) location is within the selection.</p>
 
-<p>Args:
-    x: The X coordinate
-    y: The Y coordinate
-    tile: A Tile object, replacing the x &amp; y coordinates</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    <code>True</code> if (x,y) is within the selection, <code>False</code> otherwise</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>x</code></td>
+  <td>The X coordinate</td>
+</tr>
+<tr>
+  <td><code>y</code></td>
+  <td>The Y coordinate</td>
+</tr>
+<tr>
+  <td><code>tile</code></td>
+  <td>A Tile object, replacing the x &amp; y coordinates</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p><code>True</code> if (x,y) is within the selection, <code>False</code> otherwise</p>
+</blockquote>
 </div>
 
 
@@ -4599,18 +4884,23 @@ A value of <code>-1</code> is considered unset (like in effects and conditions),
             <div class="docstring"><p>Copy this instance of an Area. Useful for when you want to do multiple extractions (to_...) from the same source
 with small tweaks.</p>
 
-<p>Examples:</p>
+<h6 id="examples">Examples:</h6>
 
-<pre><code>Get a grid and the surrounding edge::
+<blockquote>
+  <p>Get a grid and the surrounding edge::</p>
 
-    area = <a href="#Area.select">Area.select</a>(10,10,20,20)
-    edge = area.copy().expand(1).use_only_edge().to_coords()
-    # Without copy you'd have to undo all changes above. In this case that'd be: `.shrink(1)`
-    grid = area.use_pattern_grid().to_coords()
+<pre><code>area = <a href="#Area.select">Area.select</a>(10,10,20,20)
+edge = area.copy().expand(1).use_only_edge().to_coords()
+# Without copy you'd have to undo all changes above. In this case that'd be: `.shrink(1)`
+grid = area.use_pattern_grid().to_coords()
 </code></pre>
+</blockquote>
 
-<p>Returns:
-    A copy of this Area object</p>
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>A copy of this Area object</p>
+</blockquote>
 </div>
 
 

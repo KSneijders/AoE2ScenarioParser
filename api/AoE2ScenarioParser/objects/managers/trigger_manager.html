@@ -11,7 +11,7 @@
     <style>/*! theme.css */:root{--pdoc-background:#212529;}.pdoc{--text:#f7f7f7;--muted:#9d9d9d;--link:#58a6ff;--link-hover:#3989ff;--code:#333;--active:#555;--accent:#343434;--accent2:#555;--nav-hover:rgba(0, 0, 0, 0.1);--name:#77C1FF;--def:#0cdd0c;--annotation:#00c037;}</style>
     <style>/*! layout.css */html, body{width:100%;height:100%;}html, main{scroll-behavior:smooth;}body{background-color:var(--pdoc-background);}@media (max-width:769px){#navtoggle{cursor:pointer;position:absolute;width:50px;height:40px;top:1rem;right:1rem;border-color:var(--text);color:var(--text);display:flex;opacity:0.8;z-index:999;}#navtoggle:hover{opacity:1;}#togglestate + div{display:none;}#togglestate:checked + div{display:inherit;}main, header{padding:2rem 3vw;}header + main{margin-top:-3rem;}.git-button{display:none !important;}nav input[type="search"]{max-width:77%;}nav input[type="search"]:first-child{margin-top:-6px;}nav input[type="search"]:valid ~ *{display:none !important;}}@media (min-width:770px){:root{--sidebar-width:clamp(12.5rem, 28vw, 22rem);}nav{position:fixed;overflow:auto;height:100vh;width:var(--sidebar-width);}main, header{padding:3rem 2rem 3rem calc(var(--sidebar-width) + 3rem);width:calc(54rem + var(--sidebar-width));max-width:100%;}header + main{margin-top:-4rem;}#navtoggle{display:none;}}#togglestate{position:absolute;height:0;opacity:0;}nav.pdoc{--pad:clamp(0.5rem, 2vw, 1.75rem);--indent:1.5rem;background-color:var(--accent);border-right:1px solid var(--accent2);box-shadow:0 0 20px rgba(50, 50, 50, .2) inset;padding:0 0 0 var(--pad);overflow-wrap:anywhere;scrollbar-width:thin; scrollbar-color:var(--accent2) transparent; z-index:1}nav.pdoc::-webkit-scrollbar{width:.4rem; }nav.pdoc::-webkit-scrollbar-thumb{background-color:var(--accent2); }nav.pdoc > div{padding:var(--pad) 0;}nav.pdoc .module-list-button{display:inline-flex;align-items:center;color:var(--text);border-color:var(--muted);margin-bottom:1rem;}nav.pdoc .module-list-button:hover{border-color:var(--text);}nav.pdoc input[type=search]{display:block;outline-offset:0;width:calc(100% - var(--pad));}nav.pdoc .logo{max-width:calc(100% - var(--pad));max-height:35vh;display:block;margin:0 auto 1rem;transform:translate(calc(-.5 * var(--pad)), 0);}nav.pdoc ul{list-style:none;padding-left:0;}nav.pdoc > div > ul{margin-left:calc(0px - var(--pad));}nav.pdoc li a{padding:.2rem 0 .2rem calc(var(--pad) + var(--indent));}nav.pdoc > div > ul > li > a{padding-left:var(--pad);}nav.pdoc li{transition:all 100ms;}nav.pdoc li:hover{background-color:var(--nav-hover);}nav.pdoc a, nav.pdoc a:hover{color:var(--text);}nav.pdoc a{display:block;}nav.pdoc > h2:first-of-type{margin-top:1.5rem;}nav.pdoc .class:before{content:"class ";color:var(--muted);}nav.pdoc .function:after{content:"()";color:var(--muted);}nav.pdoc footer:before{content:"";display:block;width:calc(100% - var(--pad));border-top:solid var(--accent2) 1px;margin-top:1.5rem;padding-top:.5rem;}nav.pdoc footer{font-size:small;}</style>
     <style>/*! content.css */.pdoc{color:var(--text);box-sizing:border-box;line-height:1.5;background:none;}.pdoc .pdoc-button{cursor:pointer;display:inline-block;border:solid black 1px;border-radius:2px;font-size:.75rem;padding:calc(0.5em - 1px) 1em;transition:100ms all;}.pdoc .alert{padding:1rem 1rem 1rem calc(1.5rem + 24px);border:1px solid transparent;border-radius:.25rem;background-repeat:no-repeat;background-position:.75rem center;margin-bottom:1rem;}.pdoc .alert > em{display:none;}.pdoc .alert > *:last-child{margin-bottom:0;}.pdoc .alert.note {color:#084298;background-color:#cfe2ff;border-color:#b6d4fe;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23084298%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2016A8%208%200%201%200%208%200a8%208%200%200%200%200%2016zm.93-9.412-1%204.705c-.07.34.029.533.304.533.194%200%20.487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703%200-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381%202.29-.287zM8%205.5a1%201%200%201%201%200-2%201%201%200%200%201%200%202z%22/%3E%3C/svg%3E");}.pdoc .alert.warning{color:#664d03;background-color:#fff3cd;border-color:#ffecb5;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23664d03%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8.982%201.566a1.13%201.13%200%200%200-1.96%200L.165%2013.233c-.457.778.091%201.767.98%201.767h13.713c.889%200%201.438-.99.98-1.767L8.982%201.566zM8%205c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%205.995A.905.905%200%200%201%208%205zm.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2z%22/%3E%3C/svg%3E");}.pdoc .alert.danger{color:#842029;background-color:#f8d7da;border-color:#f5c2c7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23842029%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5.52.359A.5.5%200%200%201%206%200h4a.5.5%200%200%201%20.474.658L8.694%206H12.5a.5.5%200%200%201%20.395.807l-7%209a.5.5%200%200%201-.873-.454L6.823%209.5H3.5a.5.5%200%200%201-.48-.641l2.5-8.5z%22/%3E%3C/svg%3E");}.pdoc .visually-hidden{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0, 0, 0, 0) !important;white-space:nowrap !important;border:0 !important;}.pdoc h1, .pdoc h2, .pdoc h3{font-weight:300;margin:.3em 0;padding:.2em 0;}.pdoc > section:not(.module-info) h1{font-size:1.5rem;font-weight:500;}.pdoc > section:not(.module-info) h2{font-size:1.4rem;font-weight:500;}.pdoc > section:not(.module-info) h3{font-size:1.3rem;font-weight:500;}.pdoc > section:not(.module-info) h4{font-size:1.2rem;}.pdoc > section:not(.module-info) h5{font-size:1.1rem;}.pdoc a{text-decoration:none;color:var(--link);}.pdoc a:hover{color:var(--link-hover);}.pdoc blockquote{margin-left:2rem;}.pdoc pre{border-top:1px solid var(--accent2);border-bottom:1px solid var(--accent2);margin-top:0;margin-bottom:1em;padding:.5rem 0 .5rem .5rem;overflow-x:auto;background-color:var(--code);}.pdoc code{color:var(--text);padding:.2em .4em;margin:0;font-size:85%;background-color:var(--accent);border-radius:6px;}.pdoc a > code{color:inherit;}.pdoc pre > code{display:inline-block;font-size:inherit;background:none;border:none;padding:0;}.pdoc > section:not(.module-info){margin-bottom:1.5rem;}.pdoc .modulename{margin-top:0;font-weight:bold;}.pdoc .modulename a{color:var(--link);transition:100ms all;}.pdoc .git-button{float:right;border:solid var(--link) 1px;}.pdoc .git-button:hover{background-color:var(--link);color:var(--pdoc-background);}.view-source-toggle-state,.view-source-toggle-state ~ .pdoc-code{display:none;}.view-source-toggle-state:checked ~ .pdoc-code{display:block;}.view-source-button{display:inline-block;float:right;font-size:.75rem;line-height:1.5rem;color:var(--muted);padding:0 .4rem 0 1.3rem;cursor:pointer;text-indent:-2px;}.view-source-button > span{visibility:hidden;}.module-info .view-source-button{float:none;display:flex;justify-content:flex-end;margin:-1.2rem .4rem -.2rem 0;}.view-source-button::before{position:absolute;content:"View Source";display:list-item;list-style-type:disclosure-closed;}.view-source-toggle-state:checked ~ .attr .view-source-button::before,.view-source-toggle-state:checked ~ .view-source-button::before{list-style-type:disclosure-open;}.pdoc .docstring{margin-bottom:1.5rem;}.pdoc section:not(.module-info) .docstring{margin-left:clamp(0rem, 5vw - 2rem, 1rem);}.pdoc .docstring .pdoc-code{margin-left:1em;margin-right:1em;}.pdoc h1:target,.pdoc h2:target,.pdoc h3:target,.pdoc h4:target,.pdoc h5:target,.pdoc h6:target,.pdoc .pdoc-code > pre > span:target{background-color:var(--active);box-shadow:-1rem 0 0 0 var(--active);}.pdoc .pdoc-code > pre > span:target{display:block;}.pdoc div:target > .attr,.pdoc section:target > .attr,.pdoc dd:target > a{background-color:var(--active);}.pdoc *{scroll-margin:2rem;}.pdoc .pdoc-code .linenos{user-select:none;}.pdoc .attr:hover{filter:contrast(0.95);}.pdoc section, .pdoc .classattr{position:relative;}.pdoc .headerlink{--width:clamp(1rem, 3vw, 2rem);position:absolute;top:0;left:calc(0rem - var(--width));transition:all 100ms ease-in-out;opacity:0;}.pdoc .headerlink::before{content:"#";display:block;text-align:center;width:var(--width);height:2.3rem;line-height:2.3rem;font-size:1.5rem;}.pdoc .attr:hover ~ .headerlink,.pdoc *:target > .headerlink,.pdoc .headerlink:hover{opacity:1;}.pdoc .attr{display:block;margin:.5rem 0 .5rem;padding:.4rem .4rem .4rem 1rem;background-color:var(--accent);overflow-x:auto;}.pdoc .classattr{margin-left:2rem;}.pdoc .name{color:var(--name);font-weight:bold;}.pdoc .def{color:var(--def);font-weight:bold;}.pdoc .signature{background-color:transparent;}.pdoc .param, .pdoc .return-annotation{white-space:pre;}.pdoc .signature.multiline .param{display:block;}.pdoc .signature.condensed .param{display:inline-block;}.pdoc .annotation{color:var(--annotation);}.pdoc .view-value-toggle-state,.pdoc .view-value-toggle-state ~ .default_value{display:none;}.pdoc .view-value-toggle-state:checked ~ .default_value{display:inherit;}.pdoc .view-value-button{font-size:.5rem;vertical-align:middle;border-style:dashed;margin-top:-0.1rem;}.pdoc .view-value-button:hover{background:white;}.pdoc .view-value-button::before{content:"show";text-align:center;width:2.2em;display:inline-block;}.pdoc .view-value-toggle-state:checked ~ .view-value-button::before{content:"hide";}.pdoc .inherited{margin-left:2rem;}.pdoc .inherited dt{font-weight:700;}.pdoc .inherited dt, .pdoc .inherited dd{display:inline;margin-left:0;margin-bottom:.5rem;}.pdoc .inherited dd:not(:last-child):after{content:", ";}.pdoc .inherited .class:before{content:"class ";}.pdoc .inherited .function a:after{content:"()";}.pdoc .search-result .docstring{overflow:auto;max-height:25vh;}.pdoc .search-result.focused > .attr{background-color:var(--active);}.pdoc .attribution{margin-top:2rem;display:block;opacity:0.5;transition:all 200ms;filter:grayscale(100%);}.pdoc .attribution:hover{opacity:1;filter:grayscale(0%);}.pdoc .attribution img{margin-left:5px;height:35px;vertical-align:middle;width:70px;transition:all 200ms;}.pdoc table{display:block;width:max-content;max-width:100%;overflow:auto;margin-bottom:1rem;}.pdoc table th{font-weight:600;}.pdoc table th, .pdoc table td{padding:6px 13px;border:1px solid var(--accent2);}</style>
-    <style>/*! custom.css */nav.pdoc h2{padding-left:var(--pad);}nav.pdoc > div > ul > li > strong{display:block;padding-left:var(--pad);padding-top:0.75rem;padding-bottom:0.2rem;color:var(--muted);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;}</style></head>
+    <style>/*! custom.css */nav.pdoc h2{padding-left:var(--pad);}nav.pdoc > div > ul > li > strong{display:block;padding-left:var(--pad);padding-top:0.75rem;padding-bottom:0.2rem;color:var(--muted);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;}.pdoc .classattr + .classattr,.pdoc section + section{border-top:1px solid var(--accent2);padding-top:1rem;margin-top:1rem;}</style></head>
 <body>
     <nav class="pdoc">
         <label id="navtoggle" for="togglestate" class="pdoc-button"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke-linecap='round' stroke="currentColor" stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg></label>
@@ -2095,33 +2095,75 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.trigger_manager    </h1>
 
             <div class="docstring"><p>Copies a trigger for all or a selection of players. Every copy will change desired player attributes with it.</p>
 
-<p>Args:
-    from_player: The central player this trigger is created for. This is the player that will not get
-        a copy.
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select.
-    change_from_player_only: If set to <code>True</code>,  only change player attributes in effects and conditions that
-        are equal to the player defined using the <code>from_player</code> parameter.
-    include_player_source: If set to <code>True</code>,  allow player source attributes to be changed while copying.
-        Player source attributes are attributes where a player is defined to perform an action such as create an
-        object. If set to <code>False</code> these attributes will remain unchanged.
-    include_player_target: If set to <code>True</code>,  allow player target attributes to be changed while copying.
-        Player target attributes are attributes where a player is defined as the target such as change ownership
-        or sending resources. If set to <code>False</code> these attributes will remain unchanged.
-    trigger_ce_lock: The TriggerCELock object. Used to lock certain (types) of conditions or
-        effects from being changed while copying.
-    include_gaia: If <code>True</code>,  GAIA is included in the copied list. (Also when <code>create_copy_for_players</code> is
-        defined)
-    create_copy_for_players: A list of Players to create a copy for. The <code>from_player</code> will be
-        excluded from this list.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    A dict with all the new created triggers. The key is the player for which the trigger is
-        created using the IntEnum associated with it. Example:
-        <code>{PlayerId.TWO: Trigger, PlayerId.FIVE: Trigger}</code></p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>from_player</code></td>
+  <td>The central player this trigger is created for. This is the player that will not get a copy.</td>
+</tr>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select.</td>
+</tr>
+<tr>
+  <td><code>change_from_player_only</code></td>
+  <td>If set to <code>True</code>,  only change player attributes in effects and conditions that are equal to the player defined using the <code>from_player</code> parameter.</td>
+</tr>
+<tr>
+  <td><code>include_player_source</code></td>
+  <td>If set to <code>True</code>,  allow player source attributes to be changed while copying. Player source attributes are attributes where a player is defined to perform an action such as create an object. If set to <code>False</code> these attributes will remain unchanged.</td>
+</tr>
+<tr>
+  <td><code>include_player_target</code></td>
+  <td>If set to <code>True</code>,  allow player target attributes to be changed while copying. Player target attributes are attributes where a player is defined as the target such as change ownership or sending resources. If set to <code>False</code> these attributes will remain unchanged.</td>
+</tr>
+<tr>
+  <td><code>trigger_ce_lock</code></td>
+  <td>The TriggerCELock object. Used to lock certain (types) of conditions or effects from being changed while copying.</td>
+</tr>
+<tr>
+  <td><code>include_gaia</code></td>
+  <td>If <code>True</code>,  GAIA is included in the copied list. (Also when <code>create_copy_for_players</code> is defined)</td>
+</tr>
+<tr>
+  <td><code>create_copy_for_players</code></td>
+  <td>A list of Players to create a copy for. The <code>from_player</code> will be excluded from this list.</td>
+</tr>
+</tbody>
+</table>
 
-<p>Raises:
-    ValueError: if more than one trigger selection is used. Any of (trigger_index, display_index or trigger)
-        Or if Both <code>include_player_source</code> and <code>include_player_target</code> are <code>False</code></p>
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>A dict with all the new created triggers. The key is the player for which the trigger is
+      created using the IntEnum associated with it. Example:
+      <code>{PlayerId.TWO: Trigger, PlayerId.FIVE: Trigger}</code></p>
+</blockquote>
+
+<h6 id="raises">Raises:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Exception</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>ValueError</code></td>
+  <td>if more than one trigger selection is used. Any of (trigger_index, display_index or trigger) Or if Both <code>include_player_source</code> and <code>include_player_target</code> are <code>False</code></td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -2172,13 +2214,36 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.trigger_manager    </h1>
 
             <div class="docstring"><p>Creates an exact copy (deepcopy) of this trigger.</p>
 
-<p>Args:
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select.
-    append_after_source: If the new trigger should be appended below the source trigger
-    add_suffix: If the text ' (copy)' should be added after the trigger</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The newly copied trigger</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select.</td>
+</tr>
+<tr>
+  <td><code>append_after_source</code></td>
+  <td>If the new trigger should be appended below the source trigger</td>
+</tr>
+<tr>
+  <td><code>add_suffix</code></td>
+  <td>If the text ' (copy)' should be added after the trigger</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The newly copied trigger</p>
+</blockquote>
 </div>
 
 
@@ -2303,28 +2368,60 @@ AoE2ScenarioParser<wbr>.objects<wbr>.managers<wbr>.trigger_manager    </h1>
             <div class="docstring"><p>Copies an entire trigger tree for all or a selection of players. Every copy will change desired player
 attributes with it. Trigger trees are triggers linked together using <code>(de)activate_trigger</code> effects.</p>
 
-<p>Args:
-    from_player: The central player this trigger is created for. This is the player that will not get
-        a copy.
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select.
-    change_from_player_only: If set to <code>True</code>,  only change player attributes in effects and conditions that
-        are equal to the player defined using the <code>from_player</code> parameter.
-    include_player_source: If set to <code>True</code>,  allow player source attributes to be changed while copying.
-        Player source attributes are attributes where a player is defined to perform an action such as create an
-        object. If set to <code>False</code> these attributes will remain unchanged.
-    include_player_target: If set to <code>True</code>,  allow player target attributes to be changed while copying.
-        Player target attributes are attributes where a player is defined as the target such as change ownership
-        or sending resources. If set to <code>False</code> these attributes will remain unchanged.
-    trigger_ce_lock: The TriggerCELock object. Used to lock certain (types) of conditions or
-        effects from being changed while copying.
-    include_gaia: If <code>True</code>,  GAIA is included in the copied list. (Also when <code>create_copy_for_players</code> is
-        defined)
-    create_copy_for_players: A list of Players to create a copy for. The <code>from_player</code> will be
-        excluded from this list.
-    group_triggers_by: How to group the newly added triggers.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The newly created triggers in a dict using the Player as key and as value with a list of triggers</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>from_player</code></td>
+  <td>The central player this trigger is created for. This is the player that will not get a copy.</td>
+</tr>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select.</td>
+</tr>
+<tr>
+  <td><code>change_from_player_only</code></td>
+  <td>If set to <code>True</code>,  only change player attributes in effects and conditions that are equal to the player defined using the <code>from_player</code> parameter.</td>
+</tr>
+<tr>
+  <td><code>include_player_source</code></td>
+  <td>If set to <code>True</code>,  allow player source attributes to be changed while copying. Player source attributes are attributes where a player is defined to perform an action such as create an object. If set to <code>False</code> these attributes will remain unchanged.</td>
+</tr>
+<tr>
+  <td><code>include_player_target</code></td>
+  <td>If set to <code>True</code>,  allow player target attributes to be changed while copying. Player target attributes are attributes where a player is defined as the target such as change ownership or sending resources. If set to <code>False</code> these attributes will remain unchanged.</td>
+</tr>
+<tr>
+  <td><code>trigger_ce_lock</code></td>
+  <td>The TriggerCELock object. Used to lock certain (types) of conditions or effects from being changed while copying.</td>
+</tr>
+<tr>
+  <td><code>include_gaia</code></td>
+  <td>If <code>True</code>,  GAIA is included in the copied list. (Also when <code>create_copy_for_players</code> is defined)</td>
+</tr>
+<tr>
+  <td><code>create_copy_for_players</code></td>
+  <td>A list of Players to create a copy for. The <code>from_player</code> will be excluded from this list.</td>
+</tr>
+<tr>
+  <td><code>group_triggers_by</code></td>
+  <td>How to group the newly added triggers.</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The newly created triggers in a dict using the Player as key and as value with a list of triggers</p>
+</blockquote>
 </div>
 
 
@@ -2390,9 +2487,26 @@ self.move_triggers([1, 4, 5, 6], 2)  # &lt;&lt; 2 is an INDEX, not the value
 [0,1,4,5,6,2,3,7,8]  # New index order
 </code></pre>
 
-<p>Args:
-    trigger_ids: The trigger IDs to move
-    insert_index: The index that defines where to insert the triggers</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_ids</code></td>
+  <td>The trigger IDs to move</td>
+</tr>
+<tr>
+  <td><code>insert_index</code></td>
+  <td>The index that defines where to insert the triggers</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -2460,24 +2574,41 @@ self.move_triggers([1, 4, 5, 6], 2)  # &lt;&lt; 2 is an INDEX, not the value
             <div class="docstring"><p>Reorder all triggers to a given order of IDs. This function reorders triggers BUT keeps <code>(de)activate trigger</code>
 effects linked properly!</p>
 
-<p>Examples:</p>
+<h6 id="examples">Examples:</h6>
 
-<pre><code>Moving the 6th trigger to the end of the trigger list::
+<blockquote>
+  <p>Moving the 6th trigger to the end of the trigger list::</p>
 
-    [0,1,2,3,4,5,6,7,8]  # Trigger IDs before
-    self.reorder_triggers([0,1,2,3,5,4,7,8,6])
-    [0,1,2,3,5,4,7,8,6]  # Trigger IDs after
-
-Setting the trigger (execution) order to the current display order::
-
-    self.reorder_triggers(self.trigger_display_order)
+<pre><code>[0,1,2,3,4,5,6,7,8]  # Trigger IDs before
+self.reorder_triggers([0,1,2,3,5,4,7,8,6])
+[0,1,2,3,5,4,7,8,6]  # Trigger IDs after
 </code></pre>
+  
+  <p>Setting the trigger (execution) order to the current display order::</p>
+
+<pre><code>self.reorder_triggers(self.trigger_display_order)
+</code></pre>
+</blockquote>
 
 <p>Keep in mind that all trigger IDs will get remapped with this function. So <code>trigger_manager.triggers[4]</code> might
 result in a different trigger after this function is called in comparison to before.</p>
 
-<p>Args:
-    new_id_order: The new trigger order. Uses the current display order when left unused</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>new_id_order</code></td>
+  <td>The new trigger order. Uses the current display order when left unused</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -2525,11 +2656,28 @@ result in a different trigger after this function is called in comparison to bef
 
             <div class="docstring"><p>Copies an entire trigger tree. Trigger trees are triggers linked together using <code>(de)activate_trigger</code> effects.</p>
 
-<p>Args:
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The newly created triggers in a list</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The newly created triggers in a list</p>
+</blockquote>
 </div>
 
 
@@ -2603,21 +2751,48 @@ result in a different trigger after this function is called in comparison to bef
 
             <div class="docstring"><p>Replaces player attributes. Specifically useful if multiple players are used in the same trigger.</p>
 
-<p>Args:
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select.
-    to_player: The player the attributes are changed to.
-    only_change_from: Can only change player attributes if the player is equal to the given value
-    include_player_source: If set to <code>True</code>,  allow player source attributes to be changed while replacing.
-        Player source attributes are attributes where a player is defined to perform an action such as create an
-        object. If set to <code>False</code> these attributes will remain unchanged.
-    include_player_target: If set to <code>True</code>,  allow player target attributes to be changed while replacing.
-        Player target attributes are attributes where a player is defined as the target such as change ownership
-        or sending resources. If set to <code>False</code> these attributes will remain unchanged.
-    trigger_ce_lock: The TriggerCELock object. Used to lock certain (types) of conditions or
-        effects from being changed.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The given trigger with the proper player attributes changed</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select.</td>
+</tr>
+<tr>
+  <td><code>to_player</code></td>
+  <td>The player the attributes are changed to.</td>
+</tr>
+<tr>
+  <td><code>only_change_from</code></td>
+  <td>Can only change player attributes if the player is equal to the given value</td>
+</tr>
+<tr>
+  <td><code>include_player_source</code></td>
+  <td>If set to <code>True</code>,  allow player source attributes to be changed while replacing. Player source attributes are attributes where a player is defined to perform an action such as create an object. If set to <code>False</code> these attributes will remain unchanged.</td>
+</tr>
+<tr>
+  <td><code>include_player_target</code></td>
+  <td>If set to <code>True</code>,  allow player target attributes to be changed while replacing. Player target attributes are attributes where a player is defined as the target such as change ownership or sending resources. If set to <code>False</code> these attributes will remain unchanged.</td>
+</tr>
+<tr>
+  <td><code>trigger_ce_lock</code></td>
+  <td>The TriggerCELock object. Used to lock certain (types) of conditions or effects from being changed.</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The given trigger with the proper player attributes changed</p>
+</blockquote>
 </div>
 
 
@@ -2691,25 +2866,84 @@ result in a different trigger after this function is called in comparison to bef
 
             <div class="docstring"><p>Adds a new trigger to the scenario. Everything that is left empty will be set to in-game editor defaults.</p>
 
-<p>Args:
-    name: The name for the trigger
-    description: The trigger description
-    description_stid: The trigger description string table ID
-    display_as_objective: Display the trigger as objective
-    short_description: The short trigger description
-    short_description_stid: The short trigger description string table ID
-    display_on_screen: Display the trigger objective on screen
-    description_order: ?
-    enabled: If the trigger is enabled from the start.
-    looping: If the trigger loops.
-    execute_on_load: Run the trigger on map load.
-    header: Turn objective into header
-    mute_objectives: Mute objectives
-    conditions: A list of condition managers
-    effects: A list of effect managers</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The newly created trigger</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>name</code></td>
+  <td>The name for the trigger</td>
+</tr>
+<tr>
+  <td><code>description</code></td>
+  <td>The trigger description</td>
+</tr>
+<tr>
+  <td><code>description_stid</code></td>
+  <td>The trigger description string table ID</td>
+</tr>
+<tr>
+  <td><code>display_as_objective</code></td>
+  <td>Display the trigger as objective</td>
+</tr>
+<tr>
+  <td><code>short_description</code></td>
+  <td>The short trigger description</td>
+</tr>
+<tr>
+  <td><code>short_description_stid</code></td>
+  <td>The short trigger description string table ID</td>
+</tr>
+<tr>
+  <td><code>display_on_screen</code></td>
+  <td>Display the trigger objective on screen</td>
+</tr>
+<tr>
+  <td><code>description_order</code></td>
+  <td>?</td>
+</tr>
+<tr>
+  <td><code>enabled</code></td>
+  <td>If the trigger is enabled from the start.</td>
+</tr>
+<tr>
+  <td><code>looping</code></td>
+  <td>If the trigger loops.</td>
+</tr>
+<tr>
+  <td><code>execute_on_load</code></td>
+  <td>Run the trigger on map load.</td>
+</tr>
+<tr>
+  <td><code>header</code></td>
+  <td>Turn objective into header</td>
+</tr>
+<tr>
+  <td><code>mute_objectives</code></td>
+  <td>Mute objectives</td>
+</tr>
+<tr>
+  <td><code>conditions</code></td>
+  <td>A list of condition managers</td>
+</tr>
+<tr>
+  <td><code>effects</code></td>
+  <td>A list of effect managers</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The newly created trigger</p>
+</blockquote>
 </div>
 
 
@@ -2767,14 +3001,36 @@ result in a different trigger after this function is called in comparison to bef
             <div class="docstring"><p>Adds existing trigger objects (from another scenario) to this scenario. Keeping all <code>(de)activate trigger</code>
 effects linked!</p>
 
-<p>Args:
-    triggers: The list of Trigger objects to be added
-    index: The index where to insert the new triggers, will be added at the end when left unused.
-    deepcopy: If the given triggers need to be deep copied or not when importing. Can be useful to keep the
-        reference alive between the source and target trigger the same when setting this to <code>False</code>.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The newly added triggers (with the new IDs and activation links etc.)</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code><a href="#TriggerManager.triggers">triggers</a></code></td>
+  <td>The list of Trigger objects to be added</td>
+</tr>
+<tr>
+  <td><code>index</code></td>
+  <td>The index where to insert the new triggers, will be added at the end when left unused.</td>
+</tr>
+<tr>
+  <td><code>deepcopy</code></td>
+  <td>If the given triggers need to be deep copied or not when importing. Can be useful to keep the reference alive between the source and target trigger the same when setting this to <code>False</code>.</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The newly added triggers (with the new IDs and activation links etc.)</p>
+</blockquote>
 </div>
 
 
@@ -2807,11 +3063,28 @@ effects linked!</p>
 
             <div class="docstring"><p>Get a single trigger</p>
 
-<p>Args:
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The selected trigger</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select.</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The selected trigger</p>
+</blockquote>
 </div>
 
 
@@ -2859,12 +3132,32 @@ effects linked!</p>
 
             <div class="docstring"><p>Adds a variable.</p>
 
-<p>Args:
-    name: The name for the variable
-    variable_id: The ID of the variable. If left empty lowest available value will be used</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The newly renamed Variable</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>name</code></td>
+  <td>The name for the variable</td>
+</tr>
+<tr>
+  <td><code>variable_id</code></td>
+  <td>The ID of the variable. If left empty lowest available value will be used</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The newly renamed Variable</p>
+</blockquote>
 </div>
 
 
@@ -2902,12 +3195,32 @@ effects linked!</p>
 
             <div class="docstring"><p>Get a specific variable</p>
 
-<p>Args:
-    variable_id: The ID of the variable you want
-    variable_name: The name of the variable you want</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The <code>Variable</code> object or None if it couldn't be found</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>variable_id</code></td>
+  <td>The ID of the variable you want</td>
+</tr>
+<tr>
+  <td><code>variable_name</code></td>
+  <td>The name of the variable you want</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The <code>Variable</code> object or None if it couldn't be found</p>
+</blockquote>
 </div>
 
 
@@ -2936,8 +3249,22 @@ effects linked!</p>
 
             <div class="docstring"><p>Removes a trigger BUT keeps <code>(de)activate trigger</code> effects linked properly!</p>
 
-<p>Args:
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select.</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select.</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -2990,8 +3317,22 @@ effects linked!</p>
 
             <div class="docstring"><p>Removes a list of triggers BUT keeps <code>(de)activate trigger</code> effects linked properly!</p>
 
-<p>Args:
-    trigger_selects: The list with trigger IDs</p>
+<h6 id="arguments">Arguments:</h6>
+
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_selects</code></td>
+  <td>The list with trigger IDs</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 
@@ -3068,8 +3409,11 @@ effects linked!</p>
             <div class="docstring"><p>Create a human-readable string showcasing a summary of the content of the manager.
 This includes all triggers and the amount of conditions and effects they hold.</p>
 
-<p>Returns:
-    The created string</p>
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The created string</p>
+</blockquote>
 </div>
 
 
@@ -3118,8 +3462,11 @@ This includes all triggers and their conditions and effects.</p>
 
 <p>This is also the function that is called when doing: <code>print(trigger_manager)</code></p>
 
-<p>Returns:
-    The created string</p>
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The created string</p>
+</blockquote>
 </div>
 
 
@@ -3158,11 +3505,28 @@ This includes all triggers and their conditions and effects.</p>
 
             <div class="docstring"><p>Create a human-readable string showcasing trigger meta-data and content.</p>
 
-<p>Args:
-    trigger_select: The ID of the trigger or an object used to identify which trigger to select.</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    The created string</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger_select</code></td>
+  <td>The ID of the trigger or an object used to identify which trigger to select.</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>The created string</p>
+</blockquote>
 </div>
 
 
@@ -3255,11 +3619,28 @@ This includes all triggers and their conditions and effects.</p>
 
             <div class="docstring"><p>Get all conditions and effects in a Trigger which reference a trigger.</p>
 
-<p>Args:
-    trigger: The trigger object</p>
+<h6 id="arguments">Arguments:</h6>
 
-<p>Returns:
-    A list with trigger-referencing conditions and effects</p>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>trigger</code></td>
+  <td>The trigger object</td>
+</tr>
+</tbody>
+</table>
+
+<h6 id="returns">Returns:</h6>
+
+<blockquote>
+  <p>A list with trigger-referencing conditions and effects</p>
+</blockquote>
 </div>
 
 

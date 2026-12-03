@@ -8,15 +8,19 @@ Output is written to docs/api/ as a self-contained HTML site.
 The docs/_sidebar.md is updated automatically with a single API Reference link.
 """
 
-import os
-import subprocess
+import re
+import sys
 from pathlib import Path
+from textwrap import dedent
 from typing import List, Tuple
+
+import pdoc
+import pdoc.docstrings
+import pdoc.render
 
 ROOT       = Path(__file__).parent.parent
 OUT_DIR    = ROOT / "docs" / "api"
 SIDEBAR    = ROOT / "docs" / "_sidebar.md"
-PDOC       = "pdoc"
 PDOC_THEME = ROOT / "docs" / "_assets" / "pdoc_theme"
 DOCS_URL   = "https://ksneijders.github.io/AoE2ScenarioParser/"
 
@@ -149,27 +153,57 @@ def generate_index_template():
     template_path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _table_cell(text: str) -> str:
+    """Collapse a (multi-line) docstring fragment into a single markdown table cell."""
+    return " ".join(line.strip() for line in text.strip().splitlines()).replace("|", "\\|")
+
+
+def _google_section_as_table(m: re.Match) -> str:
+    """
+    Replacement for ``pdoc.docstrings._google_section``.
+
+    pdoc renders Google-style ``Args:`` / ``Raises:`` / ``Attributes:`` sections as a bullet list.
+    This renders them as a two-column markdown table instead. Other sections are left to pdoc.
+    """
+    name = pdoc.docstrings.GOOGLE_LIST_SECTION_ALIASES.get(m.group("name"), m.group("name"))
+    if name not in pdoc.docstrings.GOOGLE_LIST_SECTIONS:
+        return _original_google_section(m)
+
+    contents = dedent(m.group("contents")).lstrip()
+    header = {"Args": ("Arguments", "Name"), "Raises": ("Raises", "Exception")}.get(name, (name, "Name"))
+    title, first_column = header
+
+    rows = [f"| {first_column} | Description |", "| --- | --- |"]
+    for item in pdoc.docstrings._indented_list(contents):
+        try:
+            # First ":" on the first line separates the name from its description
+            _, key, desc = re.split(r"^(.+?):", item, maxsplit=1)
+        except ValueError:
+            key, desc = item, ""
+        rows.append(f"| `{_table_cell(key)}` | {_table_cell(desc)} |")
+
+    return f"\n###### {title}:\n\n" + "\n".join(rows) + "\n\n"
+
+
+_original_google_section = pdoc.docstrings._google_section
+pdoc.docstrings._google_section = _google_section_as_table
+
+
 def generate_docs() -> bool:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     generate_index_template()
 
     all_modules = [module for _, entries in GROUPS for module, _ in entries]
 
+    # Make the package importable regardless of the working directory
+    sys.path.insert(0, str(ROOT))
+
     print("Generating API docs with pdoc...")
-    result = subprocess.run(
-        [str(PDOC), "-o", str(OUT_DIR), "-t", str(PDOC_THEME), *all_modules],
-        capture_output=True,
-        text=True,
-        cwd=ROOT,
-        env={**os.environ, "PYTHONPATH": str(ROOT)},
-    )
-
-    if result.stderr:
-        for line in result.stderr.splitlines():
-            print(f"  {line}")
-
-    if result.returncode != 0:
-        print("ERROR: pdoc failed.")
+    pdoc.render.configure(docformat="google", template_directory=PDOC_THEME)
+    try:
+        pdoc.pdoc(*all_modules, output_directory=OUT_DIR)
+    except Exception as e:
+        print(f"ERROR: pdoc failed: {e}")
         return False
 
     print(f"  -> {OUT_DIR.relative_to(ROOT)}")
