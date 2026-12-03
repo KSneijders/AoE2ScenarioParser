@@ -26,7 +26,7 @@ class XsManager(AoE2Object):
     def __init__(self, script_name: str, **kwargs):
         super().__init__(**kwargs)
 
-        self._script_name = script_name
+        self._script_name: str = script_name
         """
         Using script files (added through this attribute) will NOT work for spectators.
         You can work around this issue by using: ```xs_manager.add_script(xs_file_path='path/to/script.xs')```
@@ -34,11 +34,11 @@ class XsManager(AoE2Object):
         """
 
         # Instantiate the xs-check helper
-        self.xs_check = XsCheck(self._uuid)
+        self.xs_check: XsCheck = XsCheck(self._uuid)
 
         # --- XS Script Call Trigger ---
-        self._initialized = False
-        self._xs_trigger: Optional[Trigger] = Trigger(
+        self._initialized: bool = False
+        self._xs_trigger: Trigger = Trigger(
             name="XS SCRIPT",
             enabled=False,
             description="Due to the lack of support for transferring XS files between systems in Age of Empires II:DE, "
@@ -48,23 +48,23 @@ class XsManager(AoE2Object):
         )
 
     @property
-    def script_name(self):
+    def script_name(self) -> str:
         """The XS script name to include in the scenario"""
         return self._script_name
 
     @script_name.setter
-    def script_name(self, value):
+    def script_name(self, value: str) -> None:
         self._script_name = value
 
     @property
-    def xs_trigger(self):
+    def xs_trigger(self) -> Trigger:
         """The trigger holding the script call effect holding all the XS"""
         if not self._initialized:
             self.initialise_xs_trigger()
         return self._xs_trigger
 
     @xs_trigger.setter
-    def xs_trigger(self, value):
+    def xs_trigger(self, value: Trigger):
         self._xs_trigger = value
 
     def initialise_xs_trigger(self, insert_index: int = -1) -> None:
