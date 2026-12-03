@@ -28,10 +28,10 @@ Documentation for installation, usage, examples, cheatsheets and API docs can be
 - **[Discord Server]** → For questions about `AoE2ScenarioParser`, [Python] or scenarios in general. 
 - **[API Docs]** → Technical documentation for all exposed functions & classes
 
-[Installing]: https://ksneijders.github.io/AoE2ScenarioParser/installation/
-[Hello World Example]: https://ksneijders.github.io/AoE2ScenarioParser/hello_world/
+[Installing]: https://ksneijders.github.io/AoE2ScenarioParser/#/quick-start?id=installation
+[Hello World Example]: https://ksneijders.github.io/AoE2ScenarioParser/#/hello_world
 [Discord Server]: https://discord.gg/DRUtmugXT3
-[API Docs]: https://ksneijders.github.io/AoE2ScenarioParser/api_docs/aoe2_scenario/
+[API Docs]: https://ksneijders.github.io/AoE2ScenarioParser/api/index.html
 
 # Discord
 
@@ -86,10 +86,11 @@ Below is a simplified overview of some of the features:
 *: You can disable or enable players like in the in-game editor (min 1, max 8).  
 *<sup>1</sup>: There's no specific inspection function. Though, they can still be printed with clean formatting.
 
-# Authors
+# Contributors
 
 - [Kerwin Sneijders](https://github.com/KSneijders) (Main Author)
 - [Alian713](https://github.com/Divy1211) (Dataset Wizard)
+- [Kramb](https://github.com/mardaravicius) (Dataset Wizard)
 
 # License
 
