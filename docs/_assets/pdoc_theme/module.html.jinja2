@@ -1,4 +1,10 @@
 {% extends "default/module.html.jinja2" %}
+{# Passes the whole documented object to docstring_to_markdown (see generate_api_docs.py) instead of only its docstring #}
+{% macro docstring(var) %}
+    {% if var.docstring %}
+        <div class="docstring">{{ var | docstring_to_markdown | to_html | linkify(namespace=var.qualname, shorten=False) }}</div>
+    {% endif %}
+{% endmacro %}
 {% block nav_footer %}
     {{ super() }}
     <footer><a href="{{ '../' * (module.modulename.count('.') + 1) }}">← Back to AoE2ScenarioParser Docs</a></footer>

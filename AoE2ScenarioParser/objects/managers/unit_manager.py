@@ -282,10 +282,10 @@ class UnitManager(AoE2Object):
         Filter unit on their unit_const value.
 
         Args:
-            unit_reference_ids (List[int]): The reference_ids to filter with
-            blacklist (bool): Use the given constant list as blacklist instead of whitelist
-            player_list (List[int]): A list of players to filter from. If not used, all players are used.
-            unit_list (List[Unit]): A set of units to filter from. If not used, all units are used.
+            unit_reference_ids: The reference_ids to filter with
+            blacklist: Use the given constant list as blacklist instead of whitelist
+            player_list: A list of players to filter from. If not used, all players are used.
+            unit_list: A set of units to filter from. If not used, all units are used.
 
         Returns:
             A list of units

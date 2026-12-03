@@ -8,15 +8,19 @@ Output is written to docs/api/ as a self-contained HTML site.
 The docs/_sidebar.md is updated automatically with a single API Reference link.
 """
 
+import html
+import inspect
 import re
 import sys
 from pathlib import Path
 from textwrap import dedent
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 import pdoc
+import pdoc.doc
 import pdoc.docstrings
 import pdoc.render
+from jinja2 import pass_context
 
 ROOT       = Path(__file__).parent.parent
 OUT_DIR    = ROOT / "docs" / "api"
@@ -153,40 +157,78 @@ def generate_index_template():
     template_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def _table_cell(text: str) -> str:
-    """Collapse a (multi-line) docstring fragment into a single markdown table cell."""
-    return " ".join(line.strip() for line in text.strip().splitlines()).replace("|", "\\|")
+# --- Argument tables ---------------------------------------------------------------------------------------------
+# pdoc renders a Google-style "Args:" section as a bullet list. The `docstring_to_markdown` filter below (used by the
+# docstring macro in module.html.jinja2) replaces that section with a Name | Type | Description table first.
+# The types are taken from the function signature.
+
+ARGS_SECTION = re.compile(r"^(?:Args|Arguments|Parameters|Params):\n((?:\n|[ \t]+.+\n?)+)", re.MULTILINE)
 
 
-def _google_section_as_table(m: re.Match) -> str:
+def format_type(annotation) -> str:
+    """Format a type annotation without module prefixes, e.g. typing.List[foo.Trigger] -> List[Trigger]"""
+    if not isinstance(annotation, str):
+        annotation = inspect.formatannotation(annotation)
+    return re.sub(r"\b[\w.]+\.(?=\w)", "", annotation)
+
+
+def parameter_types(doc: pdoc.doc.Doc) -> Dict[str, str]:
+    """The parameter types of a function (or of the __init__ of a class), by parameter name"""
+    if isinstance(doc, pdoc.doc.Class):
+        doc = doc.members.get("__init__")
+    if not isinstance(doc, pdoc.doc.Function):
+        return {}
+
+    types = {}
+    for parameter in doc.signature.parameters.values():
+        if parameter.annotation is not inspect.Parameter.empty:
+            types[parameter.name] = format_type(parameter.annotation)
+    return types
+
+
+def table_code(text: str) -> str:
     """
-    Replacement for ``pdoc.docstrings._google_section``.
-
-    pdoc renders Google-style ``Args:`` / ``Raises:`` / ``Attributes:`` sections as a bullet list.
-    This renders them as a two-column markdown table instead. Other sections are left to pdoc.
+    Inline code for in a markdown table cell. A <code> tag with a class is used instead of backticks,
+    because pdoc turns `name` into a link when a documented object with that name exists.
     """
-    name = pdoc.docstrings.GOOGLE_LIST_SECTION_ALIASES.get(m.group("name"), m.group("name"))
-    if name not in pdoc.docstrings.GOOGLE_LIST_SECTIONS:
-        return _original_google_section(m)
-
-    contents = dedent(m.group("contents")).lstrip()
-    header = {"Args": ("Arguments", "Name"), "Raises": ("Raises", "Exception")}.get(name, (name, "Name"))
-    title, first_column = header
-
-    rows = [f"| {first_column} | Description |", "| --- | --- |"]
-    for item in pdoc.docstrings._indented_list(contents):
-        try:
-            # First ":" on the first line separates the name from its description
-            _, key, desc = re.split(r"^(.+?):", item, maxsplit=1)
-        except ValueError:
-            key, desc = item, ""
-        rows.append(f"| `{_table_cell(key)}` | {_table_cell(desc)} |")
-
-    return f"\n###### {title}:\n\n" + "\n".join(rows) + "\n\n"
+    if not text:
+        return ""
+    text = html.escape(text, quote=False).replace("|", "\|")
+    return f'<code class="nolink">{text}</code>'
 
 
-_original_google_section = pdoc.docstrings._google_section
-pdoc.docstrings._google_section = _google_section_as_table
+def args_table(section: str, types: Dict[str, str]) -> str:
+    """Convert the body of an "Args:" section into a markdown table"""
+    # Each argument starts on a non-indented line, indented lines below it continue its description
+    arguments = []
+    for line in dedent(section).splitlines():
+        if not line.strip():
+            continue
+        if line.startswith((" ", "\t")) and arguments:
+            arguments[-1] += " " + line.strip()
+        else:
+            arguments.append(line.strip())
+
+    rows = ["| Name | Type | Description |", "| --- | --- | --- |"]
+    for argument in arguments:
+        name, _, description = argument.partition(":")
+        name = name.strip()
+        type_ = types.get(name.lstrip("*"), "")
+        description = description.strip().replace("|", "\|")
+        rows.append(f"| {table_code(name)} | {table_code(type_)} | {description} |")
+
+    return "\n###### Arguments:\n\n" + "\n".join(rows) + "\n\n"
+
+
+@pass_context
+def docstring_to_markdown(context, doc: pdoc.doc.Doc) -> str:
+    """Replacement for pdoc's to_markdown filter that receives the documented object instead of only its docstring"""
+    types = parameter_types(doc)
+    docstring = ARGS_SECTION.sub(lambda match: args_table(match[1], types), doc.docstring)
+    return pdoc.docstrings.convert(docstring, "google", context["module"].source_file)
+
+
+pdoc.render.env.filters["docstring_to_markdown"] = docstring_to_markdown
 
 
 def generate_docs() -> bool:
